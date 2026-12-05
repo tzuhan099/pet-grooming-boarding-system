@@ -264,7 +264,3 @@ location.reload();
 
 - [系統規格與操作驗證流程](docs/system-spec.md)
 - [公開前敏感資訊與部署檢查](docs/security-review.md)
-
-本專案可使用 `pet-grooming-boarding-system` 作為 GitHub 儲存庫名稱。根目錄及 `backend` 的 `.env.example` 提供相同設定範本；實際設定只放在 `backend/.env`，兩份範本修改時請同步更新。
-
-目前已進行 JavaScript 語法與檔案整理檢查；未完成資料庫、SMTP 與瀏覽器端的完整整合驗證，詳見檢查紀錄。圖片來源與使用授權仍待確認；專案尚未提供 LICENSE，未宣告開源授權。

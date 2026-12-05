@@ -263,4 +263,4 @@ location.reload();
 ## 系統文件與檢查紀錄
 
 - [系統規格與操作驗證流程](docs/system-spec.md)
-- [公開前敏感資訊與部署檢查](docs/security-review.md)
+

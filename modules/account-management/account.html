@@ -1,0 +1,150 @@
+<div id="accountPage" class="account-page">
+  <div class="account-container">
+    <h1>管理中心 👤</h1>
+
+    <div class="account-layout">
+      <!-- 左側子導航 -->
+      <nav class="account-subnav">
+        <div class="subnav-item active" data-panel="profile" onclick="switchPanel('profile')">
+          <span class="subnav-icon">📋</span>
+          <span>個人帳號管理</span>
+        </div>
+        <div class="subnav-item owner-only" data-panel="pet" onclick="switchPanel('pet')">
+          <span class="subnav-icon">🐾</span>
+          <span>寵物資料管理</span>
+        </div>
+        <div class="subnav-item owner-only" data-panel="vaccine" onclick="switchPanel('vaccine')">
+          <span class="subnav-icon">💉</span>
+          <span>疫苗記錄管理</span>
+        </div>
+      </nav>
+
+      <!-- 右側內容 -->
+      <div class="account-content">
+
+        <!-- 個人帳號管理面板 -->
+        <div id="panel-profile" class="panel active">
+          <div class="panel-title">個人帳號管理</div>
+
+          <div id="profileMsg" class="section-msg hidden"></div>
+
+          <div class="profile-body">
+            <div class="profile-row">
+              <span class="profile-label">帳號</span>
+              <span class="profile-value" id="val-account"></span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">姓名</span>
+              <span class="profile-value" id="val-name"></span>
+              <input class="profile-input hidden" id="inp-name" type="text" placeholder="請輸入姓名">
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">電子郵件</span>
+              <span class="profile-value" id="val-email"></span>
+              <input class="profile-input hidden" id="inp-email" type="email" placeholder="請輸入電子郵件">
+            </div>
+            <div class="profile-row">
+              <span class="profile-label">緊急連絡電話</span>
+              <span class="profile-value" id="val-emergencyContact"></span>
+              <input class="profile-input hidden" id="inp-emergencyContact" type="tel" placeholder="請輸入緊急連絡電話">
+            </div>
+          </div>
+
+          <div id="editBtnWrap" class="single-action">
+            <button class="btn btn-outline" onclick="enterEditMode()">編輯</button>
+          </div>
+
+          <div id="editActions" class="edit-actions hidden">
+            <button class="btn btn-save" onclick="saveProfile()">儲存</button>
+            <button class="btn btn-cancel" onclick="cancelEditMode()">取消</button>
+          </div>
+        </div>
+
+        <!-- 寵物資料管理面板 -->
+        <div id="panel-pet" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">寵物資料管理</div>
+            <button class="btn btn-primary" onclick="showPetForm()">+ 新增寵物</button>
+          </div>
+
+          <div id="petMsg" class="section-msg hidden"></div>
+          <div id="petList" class="pet-list"><p class="empty-hint">無寵物資料</p></div>
+
+          <div id="petFormWrap" class="form-wrap hidden">
+            <div class="form-divider"></div>
+            <h3 id="petFormTitle">新增寵物</h3>
+            <input type="hidden" id="editPetId">
+            <div class="form-row">
+              <div class="form-group">
+                <label>寵物名稱 <span class="req">*</span></label>
+                <input type="text" id="petName" placeholder="請輸入名稱">
+              </div>
+              <div class="form-group">
+                <label>品種 <span class="req">*</span></label>
+                <input type="text" id="petBreed" placeholder="例：柯基犬">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>體重 (kg) <span class="req">*</span></label>
+                <input type="number" id="petWeight" min="0.1" step="0.1" placeholder="例：5.2">
+              </div>
+              <div class="form-group">
+                <label>健康狀況 <span class="req">*</span></label>
+                <input type="text" id="petHealth" placeholder="例：健康">
+              </div>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="petAggressive">
+              <label for="petAggressive">具攻擊性</label>
+            </div>
+            <div class="edit-actions">
+              <button class="btn btn-save" onclick="submitPetForm()">儲存</button>
+              <button class="btn btn-cancel" onclick="hidePetForm()">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 疫苗記錄管理面板 -->
+        <div id="panel-vaccine" class="panel">
+          <div class="panel-header">
+            <div class="panel-title">疫苗記錄管理</div>
+            <button class="btn btn-primary" onclick="showVaccineForm()">+ 新增疫苗</button>
+          </div>
+
+          <div id="vaccineMsg" class="section-msg hidden"></div>
+          <div id="vaccineList" class="vaccine-list"><p class="empty-hint">尚無疫苗紀錄</p></div>
+
+          <div id="vaccineFormWrap" class="form-wrap hidden">
+            <div class="form-divider"></div>
+            <h3 id="vaccineFormTitle">新增疫苗記錄</h3>
+            <input type="hidden" id="editVaccineId">
+            <div class="form-group">
+              <label>寵物 <span class="req">*</span></label>
+              <select id="vaccinePetId"></select>
+            </div>
+            <div class="form-group">
+              <label>疫苗名稱 <span class="req">*</span></label>
+              <input type="text" id="vaccineName" placeholder="例：狂犬病疫苗">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>接種日期 <span class="req">*</span></label>
+                <input type="date" id="vaccineDate">
+              </div>
+              <div class="form-group">
+                <label>有效期限 <span class="req">*</span></label>
+                <input type="date" id="vaccineExpiry">
+              </div>
+            </div>
+            <div class="edit-actions">
+              <button class="btn btn-save" onclick="submitVaccineForm()">儲存</button>
+              <button class="btn btn-cancel" onclick="hideVaccineForm()">取消</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /account-content -->
+    </div><!-- /account-layout -->
+  </div>
+</div>

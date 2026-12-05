@@ -1,0 +1,162 @@
+<div id="servicePage" class="svc-page">
+  <div class="svc-container">
+    <h1 id="svc-title">服務紀錄</h1>
+
+    <div class="svc-tabs">
+      <button class="svc-tab-btn active staff-only" data-tab="assignments" onclick="svcSwitchTab('assignments')">服務清單</button>
+      <button class="svc-tab-btn        staff-only" data-tab="myrecords"   onclick="svcSwitchTab('myrecords')">我的紀錄</button>
+      <button class="svc-tab-btn hidden  owner-only" data-tab="journal"    onclick="svcSwitchTab('journal')">萌寵日誌</button>
+    </div>
+
+    <!-- ===== 服務清單 ===== -->
+    <div id="svc-tab-assignments" class="svc-tab-panel">
+      <div class="svc-bar">
+        <span id="svc-assign-hint" class="svc-hint"></span>
+        <input type="date" id="svc-date-filter" class="svc-date-input" onchange="svcOnDateChange()">
+        <button class="svc-btn-refresh" onclick="svcLoadAssignments()">重新整理</button>
+      </div>
+      <div id="svc-assignments" class="svc-list">
+        <p class="svc-empty">載入中...</p>
+      </div>
+    </div>
+
+    <!-- ===== 萌寵日誌（飼主）===== -->
+    <div id="svc-tab-journal" class="svc-tab-panel hidden">
+      <div class="jnl-pet-bar">
+        <span class="jnl-label">選擇寵物：</span>
+        <div id="jnl-pet-tabs" class="jnl-pet-tabs">
+          <span class="jnl-pet-empty">載入中...</span>
+        </div>
+      </div>
+      <div id="jnl-content" class="jnl-content">
+        <p class="jnl-empty">請先選擇寵物</p>
+      </div>
+    </div>
+
+    <!-- ===== 我的紀錄 ===== -->
+    <div id="svc-tab-myrecords" class="svc-tab-panel hidden">
+      <div class="svc-bar svc-my-bar">
+        <input type="date" id="svc-my-date" class="svc-date-input"
+               title="依日期篩選" onchange="svcApplyMyFilter()">
+        <button class="svc-btn-clear-date" onclick="svcClearMyDate()" title="清除日期篩選">✕ 全部</button>
+        <input type="text" id="svc-my-search" class="svc-search-input"
+               placeholder="搜尋寵物、飼主、內容…" oninput="svcApplyMyFilter()">
+        <button class="svc-btn-refresh" onclick="svcLoadMyRecords()">重新整理</button>
+      </div>
+      <div id="svc-myrecords" class="svc-list">
+        <p class="svc-empty">載入中...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 服務紀錄 Modal ===== -->
+<div id="svc-record-modal" class="svc-modal-bd hidden" onclick="svcCloseModal('svc-record-modal', event)">
+  <div class="svc-modal">
+    <div class="svc-modal-title" id="svc-record-modal-title">新增服務紀錄</div>
+    <input type="hidden" id="svc-rec-resId">
+    <input type="hidden" id="svc-rec-petId">
+
+    <div id="svc-record-msg" class="svc-msg hidden"></div>
+
+    <!-- 美容師欄位 -->
+    <div id="svc-groom-fields">
+      <div class="svc-form-group">
+        <label>美容進度 <span class="req">*</span></label>
+        <select id="svc-groom-progress">
+          <option value="">請選擇進度</option>
+          <option value="準備中">準備中</option>
+          <option value="進行中">進行中</option>
+          <option value="完成">完成</option>
+          <option value="中斷">中斷</option>
+        </select>
+      </div>
+      <div class="svc-form-group">
+        <label>美容備註 <span class="req">*</span></label>
+        <textarea id="svc-groom-notes" placeholder="描述美容進行情況..."></textarea>
+      </div>
+    </div>
+
+    <!-- 工作人員欄位 -->
+    <div id="svc-staff-fields" class="hidden">
+      <div class="svc-form-row">
+        <div class="svc-form-group">
+          <label>日期 <span class="req">*</span></label>
+          <input type="date" id="svc-staff-date">
+        </div>
+        <div class="svc-form-group">
+          <label>時間 <span class="req">*</span></label>
+          <input type="time" id="svc-staff-time">
+        </div>
+      </div>
+      <div class="svc-form-group">
+        <label>飲食情況 <span class="req">*</span></label>
+        <textarea id="svc-staff-diet" placeholder="描述今日飲食狀況..."></textarea>
+      </div>
+      <div class="svc-form-group">
+        <label>活動情況 <span class="req">*</span></label>
+        <textarea id="svc-staff-activity" placeholder="描述今日活動狀況..."></textarea>
+      </div>
+      <div class="svc-form-group">
+        <label>健康狀態 <span class="req">*</span></label>
+        <textarea id="svc-staff-health" placeholder="描述今日健康狀態..."></textarea>
+      </div>
+    </div>
+
+    <!-- 共用：照片 -->
+    <div class="svc-form-group">
+      <label>照片（選填，上限 500KB）</label>
+      <input type="file" id="svc-rec-photo" accept="image/*">
+      <div id="svc-rec-preview" class="svc-photo-preview hidden"></div>
+    </div>
+
+    <div class="svc-modal-actions">
+      <button class="svc-btn svc-btn-save" onclick="svcSubmitRecord()">提交</button>
+      <button class="svc-btn svc-btn-cancel" onclick="svcCloseModal('svc-record-modal')">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 異常狀況 Modal ===== -->
+<div id="svc-incident-modal" class="svc-modal-bd hidden" onclick="svcCloseModal('svc-incident-modal', event)">
+  <div class="svc-modal">
+    <div class="svc-modal-title">⚠️ 異常狀況回報</div>
+    <input type="hidden" id="svc-inc-resId">
+    <input type="hidden" id="svc-inc-petId">
+
+    <div id="svc-incident-msg" class="svc-msg hidden"></div>
+
+    <div class="svc-form-row">
+      <div class="svc-form-group">
+        <label>發生時間 <span class="req">*</span></label>
+        <input type="datetime-local" id="svc-inc-time">
+      </div>
+    </div>
+    <div class="svc-form-group">
+      <label>出了什麼事 <span class="req">*</span></label>
+      <textarea id="svc-inc-desc" placeholder="詳細描述異常情況..."></textarea>
+    </div>
+    <div class="svc-form-group">
+      <label>發生位置 <span class="req">*</span></label>
+      <input type="text" id="svc-inc-location" placeholder="例：美容室 / 住宿區 B3">
+    </div>
+    <div class="svc-form-group">
+      <label>處理方式 <span class="req">*</span></label>
+      <textarea id="svc-inc-handling" placeholder="描述已採取的處理措施..."></textarea>
+    </div>
+    <div class="svc-form-group">
+      <label>處理人員 <span class="req">*</span></label>
+      <input type="text" id="svc-inc-handler" placeholder="填寫處理人員姓名">
+    </div>
+    <div class="svc-form-group">
+      <label>照片（選填，上限 500KB）</label>
+      <input type="file" id="svc-inc-photo" accept="image/*">
+      <div id="svc-inc-preview" class="svc-photo-preview hidden"></div>
+    </div>
+
+    <div class="svc-modal-actions">
+      <button class="svc-btn svc-btn-incident" onclick="svcSubmitIncident()">提交回報</button>
+      <button class="svc-btn svc-btn-cancel"   onclick="svcCloseModal('svc-incident-modal')">取消</button>
+    </div>
+  </div>
+</div>

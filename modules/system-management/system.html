@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系統管理 - Paw-fect 寵物空間</title>
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+
+<div id="systemPage" class="page system-page">
+  <div class="system-container">
+    <h1>系統管理中心 ⚙️</h1>
+
+    <!-- 標籤頁切換 -->
+    <div class="tab-navigation">
+      <button class="tab-btn active" onclick="switchSystemTab('permissions')">權限管理</button>
+      <button class="tab-btn" onclick="switchSystemTab('monitoring')">系統監控</button>
+      <button class="tab-btn" onclick="switchSystemTab('error-handling')">錯誤處理</button>
+      <button class="tab-btn" onclick="switchSystemTab('maintenance')">維護管理</button>
+    </div>
+
+    <!-- 權限管理 -->
+    <div id="permissions" class="tab-content active">
+      <h2>🔐 權限管理</h2>
+
+      <!-- 工具列 -->
+      <div class="um-toolbar">
+        <input type="text" id="userSearch" class="um-search" placeholder="搜尋帳號、姓名或 Email…" oninput="filterUsers()">
+        <select id="roleFilter" class="um-role-filter" onchange="filterUsers()">
+          <option value="">全部身分</option>
+          <option value="owner">飼主</option>
+          <option value="receptionist">櫃台人員</option>
+          <option value="groomer">美容師</option>
+          <option value="staff">工作人員</option>
+          <option value="admin">管理員</option>
+        </select>
+        <button class="btn btn-primary" onclick="openAddUserModal()">＋ 新增使用者</button>
+      </div>
+
+      <!-- 使用者表格 -->
+      <div class="um-table-wrapper">
+        <table class="um-table">
+          <thead>
+            <tr>
+              <th>帳號</th>
+              <th>姓名</th>
+              <th>角色身分</th>
+              <th>Email</th>
+              <th>緊急連絡電話</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <tr><td colspan="6" class="um-empty">載入中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 分頁 -->
+      <div class="um-pagination" id="umPagination"></div>
+    </div>
+
+    <!-- 系統監控 -->
+    <div id="monitoring" class="tab-content">
+      <!-- 標題列 -->
+      <div class="mon-header">
+        <h2>📊 系統監控</h2>
+        <div class="mon-header-right">
+          <span class="mon-last-update">最後更新：<span id="monLastUpdate">-</span></span>
+          <span class="mon-countdown">(<span id="monCountdown">30</span>s 後自動重整)</span>
+          <button class="btn btn-secondary mon-refresh-btn" onclick="refreshMonitoring()">🔄 立即重整</button>
+        </div>
+      </div>
+
+      <!-- 業務概覽 -->
+      <div class="mon-section-title">業務概覽</div>
+      <div class="mon-stat-grid">
+        <div class="mon-stat-card">
+          <div class="mon-stat-icon">👥</div>
+          <div class="mon-stat-body">
+            <div class="mon-stat-value" id="statUserCount">-</div>
+            <div class="mon-stat-label">使用者總數</div>
+          </div>
+        </div>
+        <div class="mon-stat-card">
+          <div class="mon-stat-icon">🐾</div>
+          <div class="mon-stat-body">
+            <div class="mon-stat-value" id="statPetCount">-</div>
+            <div class="mon-stat-label">寵物總數</div>
+          </div>
+        </div>
+        <div class="mon-stat-card accent-blue">
+          <div class="mon-stat-icon">📅</div>
+          <div class="mon-stat-body">
+            <div class="mon-stat-value" id="statTodayCount">-</div>
+            <div class="mon-stat-label">今日新預約</div>
+          </div>
+        </div>
+        <div class="mon-stat-card accent-green">
+          <div class="mon-stat-icon">✅</div>
+          <div class="mon-stat-body">
+            <div class="mon-stat-value" id="statActiveCount">-</div>
+            <div class="mon-stat-label">進行中預約</div>
+          </div>
+        </div>
+        <div class="mon-stat-card accent-orange">
+          <div class="mon-stat-icon">⏳</div>
+          <div class="mon-stat-body">
+            <div class="mon-stat-value" id="statPendingCount">-</div>
+            <div class="mon-stat-label">待審核預約</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 系統資源 -->
+      <div class="mon-section-title">系統資源</div>
+      <div class="mon-resource-grid">
+
+        <!-- 服務器狀態 -->
+        <div class="mon-card">
+          <div class="mon-card-title">🖥️ 服務器狀態</div>
+          <div class="mon-status-row">
+            <span class="mon-dot dot-online" id="serverDot"></span>
+            <span class="mon-status-text" id="serverStatusText">正常運行</span>
+          </div>
+          <div class="mon-info-list">
+            <div class="mon-info-row">
+              <span class="mon-info-label">運行時間</span>
+              <span class="mon-info-value" id="monUptime">-</span>
+            </div>
+            <div class="mon-info-row">
+              <span class="mon-info-label">Node.js PID</span>
+              <span class="mon-info-value" id="monPid">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CPU -->
+        <div class="mon-card">
+          <div class="mon-card-title">⚡ CPU 使用率</div>
+          <div class="mon-gauge-wrap">
+            <div class="mon-gauge-value" id="cpuGaugeValue">0%</div>
+            <div class="mon-bar-track">
+              <div class="mon-bar-fill" id="cpuBarFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 記憶體 -->
+        <div class="mon-card">
+          <div class="mon-card-title">💾 記憶體使用率</div>
+          <div class="mon-gauge-wrap">
+            <div class="mon-gauge-value" id="memGaugeValue">0%</div>
+            <div class="mon-bar-track">
+              <div class="mon-bar-fill" id="memBarFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 資料庫 -->
+        <div class="mon-card">
+          <div class="mon-card-title">🗄️ 資料庫狀態</div>
+          <div class="mon-status-row">
+            <span class="mon-dot" id="dbDot"></span>
+            <span class="mon-status-text" id="dbStatusText">檢查中…</span>
+          </div>
+          <div class="mon-info-list">
+            <div class="mon-info-row">
+              <span class="mon-info-label">回應時間</span>
+              <span class="mon-info-value" id="dbResponseTime">-</span>
+            </div>
+            <div class="mon-info-row">
+              <span class="mon-info-label">類型</span>
+              <span class="mon-info-value">MySQL 8</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 近期活動 -->
+      <div class="mon-section-title">近期活動</div>
+      <div class="mon-activity-wrap">
+        <div id="monActivityList" class="mon-activity-list">
+          <div class="mon-activity-empty">載入中…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 錯誤處理 -->
+    <div id="error-handling" class="tab-content">
+      <!-- 標題列 -->
+      <div class="err-header">
+        <h2>🐛 錯誤處理</h2>
+        <button class="btn btn-secondary" onclick="loadErrors()">🔄 重新載入</button>
+      </div>
+
+      <!-- 統計摘要 -->
+      <div class="err-stats" id="errStats"></div>
+
+      <!-- 工具列 -->
+      <div class="err-toolbar">
+        <select id="errorLevelFilter" class="err-filter-select" onchange="filterErrors()">
+          <option value="">全部等級</option>
+          <option value="warning">警告</option>
+          <option value="error">錯誤</option>
+        </select>
+        <select id="errorStatusFilter" class="err-filter-select" onchange="filterErrors()">
+          <option value="">全部狀態</option>
+          <option value="0">未解決</option>
+          <option value="1">已解決</option>
+        </select>
+        <button class="btn btn-outline-danger" onclick="clearResolvedErrors()">🗑 清除已解決</button>
+      </div>
+
+      <!-- 錯誤表格 -->
+      <div class="err-table-wrapper">
+        <table class="err-table">
+          <thead>
+            <tr>
+              <th>Log ID</th>
+              <th>錯誤代碼</th>
+              <th>嚴重程度</th>
+              <th>訊息</th>
+              <th>來源</th>
+              <th>時間</th>
+              <th>狀態</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="errorTableBody">
+            <tr><td colspan="8" class="um-empty">載入中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 維護管理 -->
+    <div id="maintenance" class="tab-content">
+      <!-- 標題列 -->
+      <div class="mnt-header">
+        <h2>🔧 維護管理</h2>
+        <button class="btn btn-primary" onclick="openAddMntModal()">＋ 新增記錄</button>
+      </div>
+
+      <!-- 快速操作 -->
+      <div class="mon-section-title">快速操作</div>
+      <div class="mnt-task-grid">
+        <div class="mnt-task-card">
+          <div class="mnt-task-icon">🗄️</div>
+          <div class="mnt-task-body">
+            <div class="mnt-task-title">資料庫維護</div>
+            <div class="mnt-task-last" id="mntLast-db_maintenance">最後執行：-</div>
+          </div>
+          <button class="btn btn-secondary mnt-run-btn" onclick="runQuickTask('db_maintenance','執行資料庫清理，清除過期資料與碎片整理')">執行</button>
+        </div>
+        <div class="mnt-task-card">
+          <div class="mnt-task-icon">💾</div>
+          <div class="mnt-task-body">
+            <div class="mnt-task-title">備份管理</div>
+            <div class="mnt-task-last" id="mntLast-backup">最後執行：-</div>
+          </div>
+          <button class="btn btn-secondary mnt-run-btn" onclick="runQuickTask('backup','執行系統完整備份')">執行</button>
+        </div>
+        <div class="mnt-task-card">
+          <div class="mnt-task-icon">🧹</div>
+          <div class="mnt-task-body">
+            <div class="mnt-task-title">快取清理</div>
+            <div class="mnt-task-last" id="mntLast-cache_clear">最後執行：-</div>
+          </div>
+          <button class="btn btn-secondary mnt-run-btn" onclick="runQuickTask('cache_clear','清除系統快取，釋放暫存空間')">執行</button>
+        </div>
+        <div class="mnt-task-card">
+          <div class="mnt-task-icon">🔄</div>
+          <div class="mnt-task-body">
+            <div class="mnt-task-title">更新檢查</div>
+            <div class="mnt-task-last" id="mntLast-update_check">最後執行：-</div>
+          </div>
+          <button class="btn btn-secondary mnt-run-btn" onclick="runQuickTask('update_check','檢查系統更新，目前版本 v1.0.0，無可用更新')">執行</button>
+        </div>
+      </div>
+
+      <!-- 維護記錄表格 -->
+      <div class="mon-section-title">維護記錄</div>
+      <div class="mnt-table-wrapper">
+        <table class="mnt-table">
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>類型</th>
+              <th>說明</th>
+              <th>狀態</th>
+              <th>執行者</th>
+              <th>時間</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="mntTableBody">
+            <tr><td colspan="7" class="um-empty">載入中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 新增使用者 Modal -->
+<div id="addUserModal" class="um-modal-overlay hidden" onclick="closeAddUserModalBackdrop(event)">
+  <div class="um-modal">
+    <div class="um-modal-header">
+      <h3>新增使用者</h3>
+      <button class="um-modal-close" onclick="closeAddUserModal()">✕</button>
+    </div>
+    <form id="addUserForm" onsubmit="submitAddUser(event)">
+      <div class="form-group">
+        <label>身分</label>
+        <select id="newRole" required>
+          <option value="">請選擇身分</option>
+          <option value="owner">飼主</option>
+          <option value="receptionist">櫃台人員</option>
+          <option value="groomer">美容師</option>
+          <option value="staff">工作人員</option>
+          <option value="admin">管理員</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>姓名</label>
+        <input type="text" id="newName" placeholder="請輸入姓名" required>
+      </div>
+      <div class="form-group">
+        <label>帳號</label>
+        <input type="text" id="newAccount" placeholder="請輸入帳號" required>
+      </div>
+      <div class="form-group">
+        <label>密碼</label>
+        <input type="password" id="newPassword" placeholder="請輸入密碼" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="newEmail" placeholder="請輸入 Email" required>
+      </div>
+      <div class="form-group">
+        <label>緊急連絡電話</label>
+        <input type="text" id="newEmergencyContact" placeholder="請輸入緊急連絡電話" required>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">新增</button>
+        <button type="button" class="btn btn-secondary" onclick="closeAddUserModal()">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 新增維護記錄 Modal -->
+<div id="addMntModal" class="um-modal-overlay hidden" onclick="closeAddMntModalBackdrop(event)">
+  <div class="um-modal">
+    <div class="um-modal-header">
+      <h3>新增維護記錄</h3>
+      <button class="um-modal-close" onclick="closeAddMntModal()">✕</button>
+    </div>
+    <form id="addMntForm" onsubmit="submitAddMnt(event)">
+      <div class="form-group">
+        <label>類型</label>
+        <select id="mntTaskType" required>
+          <option value="">請選擇類型</option>
+          <option value="db_maintenance">資料庫維護</option>
+          <option value="backup">備份管理</option>
+          <option value="cache_clear">快取清理</option>
+          <option value="update_check">更新檢查</option>
+          <option value="system_fix">系統修復</option>
+          <option value="other">其他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>說明</label>
+        <textarea id="mntDescription" placeholder="請輸入維護說明…" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>狀態</label>
+        <select id="mntStatus" required>
+          <option value="completed">已完成</option>
+          <option value="pending">待執行</option>
+          <option value="in_progress">執行中</option>
+          <option value="failed">失敗</option>
+        </select>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">新增</button>
+        <button type="button" class="btn btn-secondary" onclick="closeAddMntModal()">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../common/common.js"></script>
+<script src="system.js"></script>
+</body>
+</html>

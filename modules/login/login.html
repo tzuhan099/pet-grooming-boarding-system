@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登入 - Paw-fect 寵物空間</title>
+  <link rel="stylesheet" href="../common/common.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div id="loginPage" class="page auth-page">
+  <div class="auth-container">
+    <!-- 登入表單 -->
+    <div id="loginForm-container" class="form-container active">
+      <h2>🔐 會員登入</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginUserId">帳號：</label>
+          <input type="text" id="loginUserId" placeholder="請輸入帳號" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">密碼：</label>
+          <input type="password" id="loginPassword" placeholder="請輸入密碼" required>
+        </div>
+        <button type="submit" class="btn btn-primary">登入</button>
+      </form>
+      <p class="switch-form">
+        沒有帳號？<a href="#" onclick="switchToRegister()">立即註冊</a>
+      </p>
+      <p class="back-home"><a href="#" onclick="goHome()">← 返回首頁</a></p>
+    </div>
+
+    <!-- 註冊表單 -->
+    <div id="registerForm-container" class="form-container">
+      <h2>📝 新會員註冊</h2>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regUserId">帳號：</label>
+          <input type="text" id="regUserId" placeholder="請設定帳號" required>
+        </div>
+        <div class="form-group">
+          <label for="regName">姓名：</label>
+          <input type="text" id="regName" placeholder="請輸入真實姓名" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">密碼：</label>
+          <input type="password" id="regPassword" placeholder="請設定密碼（至少8位）" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label for="regEmail">電子郵件：</label>
+          <input type="email" id="regEmail" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmergencyContact">緊急聯絡人電話：</label>
+          <input type="tel" id="regEmergencyContact" placeholder="請輸入聯絡電話" required>
+        </div>
+        <button type="submit" class="btn btn-primary">註冊</button>
+      </form>
+      <p class="switch-form">
+        已有帳號？<a href="#" onclick="switchToLogin()">立即登入</a>
+      </p>
+      <p class="back-home"><a href="#" onclick="goHome()">← 返回首頁</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="../common/common.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

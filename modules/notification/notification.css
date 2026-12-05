@@ -1,0 +1,264 @@
+/* ==================== 已發送郵件紀錄模組 ==================== */
+
+.hidden { display: none !important; }
+
+.ntf-page {
+  min-height: 100vh;
+  background: #faf1ea;
+  padding: 32px 20px;
+}
+
+.ntf-container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  padding: 36px 32px;
+}
+
+.ntf-title {
+  color: #9d6d45;
+  font-size: 24px;
+  margin: 0 0 24px;
+}
+
+/* ===== 工具列 ===== */
+.ntf-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ntf-select {
+  padding: 7px 10px;
+  border: 1.5px solid #e0c8b0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  cursor: pointer;
+}
+.ntf-select:focus { outline: none; border-color: #9d6d45; }
+
+.ntf-date-input {
+  padding: 6px 10px;
+  border: 1.5px solid #e0c8b0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  cursor: pointer;
+}
+.ntf-date-input:focus { outline: none; border-color: #9d6d45; }
+
+.ntf-btn-clear {
+  padding: 6px 12px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ntf-btn-clear:hover { background: #ede0d0; }
+
+.ntf-btn-refresh {
+  padding: 7px 16px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.ntf-btn-refresh:hover { background: #ede0d0; }
+
+/* ===== 統計 ===== */
+.ntf-stats {
+  font-size: 12px;
+  color: #9d6d45;
+  background: #fdf0e6;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+/* ===== 清單 ===== */
+.ntf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ntf-empty {
+  text-align: center;
+  color: #bbb;
+  padding: 40px 0;
+  font-size: 15px;
+}
+.ntf-error { color: #c0392b; }
+
+/* ===== 郵件項目 ===== */
+.ntf-item {
+  border: 1px solid #e8d8c8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fffaf6;
+  border-left: 4px solid #9d6d45;
+}
+
+.ntf-item-incident {
+  border-left-color: #c0392b;
+  background: #fffafa;
+}
+
+.ntf-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ntf-badge {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ntf-badge-complete { background: #e8f5e9; color: #2e7d32; }
+.ntf-badge-incident { background: #fdf0f0; color: #c0392b; }
+
+.ntf-subject {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+  flex: 1;
+}
+
+.ntf-item-meta {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ntf-sent-at {
+  margin-left: auto;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.ntf-btn-view {
+  padding: 5px 14px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ntf-btn-view:hover { background: #ede0d0; }
+
+/* ===== 分頁 ===== */
+.ntf-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 0 4px;
+}
+
+.ntf-pager-btn {
+  padding: 7px 16px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ntf-pager-btn:hover:not(:disabled) { background: #ede0d0; }
+.ntf-pager-btn:disabled { opacity: .4; cursor: default; }
+.ntf-pager-info { font-size: 13px; color: #888; }
+
+/* ===== Modal ===== */
+.ntf-modal-bd {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ntf-modal {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 30px rgba(0,0,0,.2);
+  overflow: hidden;
+}
+
+.ntf-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 14px;
+  border-bottom: 1px solid #f0e8e0;
+  background: #fffaf6;
+}
+
+.ntf-modal-subject {
+  font-size: 16px;
+  font-weight: 700;
+  color: #9d6d45;
+  margin-bottom: 4px;
+}
+
+.ntf-modal-meta {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.ntf-modal-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #bbb;
+  cursor: pointer;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.ntf-modal-close:hover { color: #555; }
+
+.ntf-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* ===== 響應式 ===== */
+@media (max-width: 600px) {
+  .ntf-container { padding: 20px 14px; }
+  .ntf-modal { max-width: 100%; }
+  .ntf-bar { gap: 6px; }
+  .ntf-item-meta { flex-direction: column; gap: 4px; }
+  .ntf-sent-at { margin-left: 0; }
+}

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paw-fect 寵物空間</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./common/common.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+
+  <!-- ===== 導航欄 ===== -->
+  <nav class="navbar" id="mainNavbar">
+    <div class="navbar-container">
+      <div class="navbar-logo" onclick="showPublicPage('home')">
+        <span class="logo-paw">🐾</span>
+        <span class="logo-text">Paw-fect 寵物空間</span>
+      </div>
+
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a class="nav-link" onclick="showPublicPage('home')">關於我們</a></li>
+        <li><a class="nav-link" onclick="showPublicPage('hotel')">寵物住宿</a></li>
+        <li><a class="nav-link" onclick="showPublicPage('grooming')">寵物美容</a></li>
+        <li><a class="nav-link" onclick="goToBooking()">線上預約</a></li>
+      </ul>
+
+      <div class="navbar-user" id="userSection">
+        <!-- 動態生成 -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 公開頁面區塊 ===== -->
+  <div id="publicContent">
+
+    <!-- HOME -->
+    <div id="home" class="public-page">
+
+      <!-- Hero 輪播 -->
+      <div class="hero">
+        <div class="carousel" id="carousel">
+          <img src="images/IMG1.jpg" class="slide active" alt="">
+          <img src="images/IMG2.jpg" class="slide" alt="">
+          <img src="images/IMG3.jpg" class="slide" alt="">
+          <img src="images/IMG4.jpg" class="slide" alt="">
+          <img src="images/IMG5.jpg" class="slide" alt="">
+        </div>
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <h1 class="hero-title">歡迎蒞臨 Paw-fect 寵物空間</h1>
+            <p class="hero-subtitle">給毛孩最溫暖的第二個家 🐾</p>
+            <div class="hero-buttons">
+              <button class="btn-hero-primary" onclick="goToBooking()">立即預約</button>
+              <button class="btn-hero-secondary" onclick="showPublicPage('hotel')">了解住宿</button>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="prevSlide()">&#8249;</button>
+        <button class="carousel-btn next" onclick="nextSlide()">&#8250;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+
+      <!-- 介紹 -->
+      <section class="pub-section intro-section">
+        <div class="pub-container">
+          <div class="intro-inner">
+            <div class="intro-icon-wrap">🐾</div>
+            <div class="intro-text">
+              <h2 class="pub-title">我們的理念</h2>
+              <p>在 Paw-fect，我們相信每一隻毛孩都值得被細心呵護與真誠對待。</p>
+              <p>這裡不只是寵物住宿與美容的場所，更是一個讓毛孩安心、讓飼主放心的溫暖空間。</p>
+              <p>我們以專業團隊、舒適環境與貼心服務，打造如同「第二個家」般的體驗。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 優勢 -->
+      <section class="pub-section bg-light">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">我們的優勢</h2>
+          <p class="pub-subtitle text-center">專業、安心、貼心，每一項服務都是承諾</p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">👨‍⚕️</div>
+              <h3>專業照護團隊</h3>
+              <p>具備豐富經驗的工作人員與美容師，熟悉各類寵物需求</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🏡</div>
+              <h3>安全舒適環境</h3>
+              <p>乾淨衛生設計，提供安心休息與充足活動空間</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🧪</div>
+              <h3>嚴格衛生防疫</h3>
+              <p>高標準每日清消與入場篩選，打造純淨無菌環境</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📋</div>
+              <h3>透明化服務</h3>
+              <p>清楚記錄寵物狀況，讓飼主隨時掌握最新動態</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">✨</div>
+              <h3>客製化照護</h3>
+              <p>依寵物個性與需求提供量身訂做的專屬服務</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📅</div>
+              <h3>完善預約系統</h3>
+              <p>快速便捷預約，流程順暢高效率</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 服務總覽 -->
+      <section class="pub-section">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">服務項目</h2>
+          <p class="pub-subtitle text-center">為毛孩提供全方位的照護與呵護</p>
+          <div class="service-overview-grid">
+            <div class="service-overview-card" onclick="showPublicPage('hotel')">
+              <div class="sov-icon">🐶</div>
+              <h3>寵物住宿</h3>
+              <p>短期與長期住宿，三種房型可選，舒適安心</p>
+              <span class="sov-link">了解更多 →</span>
+            </div>
+            <div class="service-overview-card" onclick="showPublicPage('grooming')">
+              <div class="sov-icon">✂️</div>
+              <h3>寵物美容</h3>
+              <p>洗澡、修毛、造型設計，讓毛孩煥然一新</p>
+              <span class="sov-link">了解更多 →</span>
+            </div>
+            <div class="service-overview-card" onclick="goToBooking()">
+              <div class="sov-icon">🍽️</div>
+              <h3>日常照護</h3>
+              <p>餵食、陪伴與健康觀察，讓毛孩每天都開心</p>
+              <span class="sov-link">立即預約 →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 服務須知 -->
+      <section class="pub-section bg-light">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">服務須知</h2>
+          <div class="notice-grid">
+            <div class="notice-item"><span class="notice-dot"></span>請提前完成預約，以確保服務時段安排順利</div>
+            <div class="notice-item"><span class="notice-dot"></span>預約多次無故未到，列入黑名單</div>
+            <div class="notice-item"><span class="notice-dot"></span>寵物需完成基本疫苗接種，並保持健康狀態</div>
+            <div class="notice-item"><span class="notice-dot"></span>若有特殊需求（飲食、藥物、習性），請事先告知</div>
+            <div class="notice-item"><span class="notice-dot"></span>為保障所有寵物安全，本店保留評估與接待權利</div>
+            <div class="notice-item"><span class="notice-dot"></span>住宿期間如有緊急狀況，將第一時間聯繫飼主</div>
+            <div class="notice-item"><span class="notice-dot"></span>建議自備平時食用飼料與喜愛玩具，減少環境焦慮</div>
+            <div class="notice-item"><span class="notice-dot"></span>服務完成後請於兩小時內接回，逾時將加收費用</div>
+            <div class="notice-item"><span class="notice-dot"></span>實際費用依個體型級距為基礎，特殊情況另行加收</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- HOTEL -->
+    <div id="hotel" class="public-page hidden">
+
+      <div class="page-hero hotel-hero">
+        <div class="page-hero-overlay">
+          <h1>寵物住宿</h1>
+          <p>舒適、安全的住宿空間，讓毛孩安心休息 🐾</p>
+        </div>
+      </div>
+
+      <section class="pub-section">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">精選房型</h2>
+          <p class="pub-subtitle text-center">依寵物體型選擇最適合的住宿空間</p>
+          <div class="room-grid">
+
+            <div class="room-card">
+              <div class="room-body">
+                <div class="room-header">
+                  <h3>小房間</h3>
+                  <span class="room-price-inline">$600 / 天</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">尺寸</span>
+                  <span class="spec-v">100 × 100 × 100 cm</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">適合</span>
+                  <span class="spec-v">小型犬貓</span>
+                </div>
+                <div class="room-actions">
+                  <button class="btn-view-photo" onclick="openLightbox('images/小房間.png', '小房間')">📷 看照片</button>
+                  <button class="btn-book" onclick="goToBooking()">立即預約</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="room-card featured-room">
+              <div class="featured-badge">熱門</div>
+              <div class="room-body">
+                <div class="room-header">
+                  <h3>中房間</h3>
+                  <span class="room-price-inline">$900 / 天</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">尺寸</span>
+                  <span class="spec-v">100 × 200 × 100 cm</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">適合</span>
+                  <span class="spec-v">中型犬貓</span>
+                </div>
+                <div class="room-actions">
+                  <button class="btn-view-photo" onclick="openLightbox('images/中房間.png', '中房間')">📷 看照片</button>
+                  <button class="btn-book" onclick="goToBooking()">立即預約</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="room-card">
+              <div class="room-body">
+                <div class="room-header">
+                  <h3>大房間</h3>
+                  <span class="room-price-inline">$1200 / 天</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">尺寸</span>
+                  <span class="spec-v">200 × 200 × 120 cm</span>
+                </div>
+                <div class="room-spec">
+                  <span class="spec-k">適合</span>
+                  <span class="spec-v">大型犬貓</span>
+                </div>
+                <div class="room-actions">
+                  <button class="btn-view-photo" onclick="openLightbox('images/大房間.png', '大房間')">📷 看照片</button>
+                  <button class="btn-book" onclick="goToBooking()">立即預約</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="pub-section bg-light">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">住宿須知</h2>
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>入住當天結清費用並簽屬住宿同意書</span><span class="acc-icon">+</span>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>收費計時方式</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">收費方式以「24H」計費</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>入住與退房時間</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">本館入住/退房時間為 09:00〜20:00，超時需另收超時費用 $100/HR，未達一小時以一小時計算</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>入住前清潔</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">入住前需先洗澡，或預約入住當天加購洗澡，以保持住宿寶貝清潔</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>入住攜帶證明</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">請攜帶有效日期內之預防針注射手冊或動物醫院證明文件</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>婉拒入住特殊狀況</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">三個月以下幼齡貓犬、患有傳染病、懷孕、手術後七天內、需特殊醫療照顧、有極度嚴重焦慮或具攻擊性之寵物不適合入住，謝謝合作</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>關於除蟲</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">請確定已完成體內外驅蟲及除蚤，入住後如發現跳蚤寄生蟲將立即投藥或送醫驅蟲，費用另行收取</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>住宿適應建議</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">建議攜帶平常慣吃的飼料、零食，及習慣味道的毯子、玩具或主人衣物，幫助毛孩更快適應環境</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>關於探視</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">若有親友要探視，請先聯絡協調時間，探訪時間以不超過30分鐘為宜，以免影響工作人員照顧其他毛孩</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>健康狀況處理</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">住宿期間如發現健康疑慮將強制採取不放風，合作動物醫院為寶貝動物醫院，任何特殊照護請事先溝通，依情況加收服務費</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- GROOMING -->
+    <div id="grooming" class="public-page hidden">
+
+      <div class="page-hero grooming-hero">
+        <div class="page-hero-overlay">
+          <h1>寵物美容</h1>
+          <p>專業美容服務，讓毛孩保持乾淨又可愛 ✂️</p>
+        </div>
+      </div>
+
+      <section class="pub-section">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">熱門套餐</h2>
+          <p class="pub-subtitle text-center">依毛孩需求選擇最適合的美容方案</p>
+          <div class="grooming-pkg-grid">
+
+            <div class="pkg-card">
+              <img src="images/洗澡.jpg" alt="基礎美容" class="pkg-img">
+              <div class="pkg-body">
+                <h3>基礎美容</h3>
+                <ul class="pkg-list">
+                  <li>洗澡</li>
+                  <li>吹毛</li>
+                  <li>基本修整</li>
+                </ul>
+                <div class="pkg-prices">
+                  <span>小型犬 $600</span>
+                  <span>中型犬 $900</span>
+                  <span>大型犬 $1200</span>
+                </div>
+                <button class="btn-book" onclick="goToBooking()">立即預約</button>
+              </div>
+            </div>
+
+            <div class="pkg-card pkg-featured">
+              <div class="featured-badge">推薦</div>
+              <img src="images/修毛.jpg" alt="完整美容" class="pkg-img">
+              <div class="pkg-body">
+                <h3>完整美容</h3>
+                <ul class="pkg-list">
+                  <li>洗澡 + 修毛造型</li>
+                  <li>指甲修剪</li>
+                  <li>耳朵清潔</li>
+                </ul>
+                <div class="pkg-prices">
+                  <span>小型犬 $800</span>
+                  <span>中型犬 $1300</span>
+                  <span>大型犬 $1900</span>
+                </div>
+                <button class="btn-book" onclick="goToBooking()">立即預約</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="pub-section bg-light">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">單項服務（加購）</h2>
+          <p class="notice-mark">※ 單項服務最低消費 $300</p>
+          <div class="addon-grid">
+            <div class="addon-item"><span class="addon-name">洗澡</span><span class="addon-price">$400 起</span></div>
+            <div class="addon-item"><span class="addon-name">剪指甲</span><span class="addon-price">$100 起</span></div>
+            <div class="addon-item"><span class="addon-name">清耳朵</span><span class="addon-price">$100 起</span></div>
+            <div class="addon-item"><span class="addon-name">修剪毛</span><span class="addon-price">$200 起</span></div>
+            <div class="addon-item"><span class="addon-name">去除打結</span><span class="addon-price">$200 起</span></div>
+            <div class="addon-item"><span class="addon-name">牙齒清潔</span><span class="addon-price">$200 起</span></div>
+            <div class="addon-item"><span class="addon-name">除臭護理</span><span class="addon-price">$200 起</span></div>
+            <div class="addon-item"><span class="addon-name">深層護毛</span><span class="addon-price">$300 起</span></div>
+            <div class="addon-item"><span class="addon-name">藥浴護理</span><span class="addon-price">$500 起</span></div>
+            <div class="addon-item"><span class="addon-name">除蚤洗護</span><span class="addon-price">$450 起</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pub-section">
+        <div class="pub-container">
+          <h2 class="pub-title text-center">美容須知</h2>
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>價格說明</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">實際費用依寵物體型、毛量與狀況調整</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>特殊狀況加價</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">如打結嚴重、攻擊性或過度緊張，可能酌收額外費用</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>健康狀態要求</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">請確保寵物健康，若有疾病請提前告知</div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>完成通知與接回時間</span><span class="acc-icon">+</span>
+              </div>
+              <div class="accordion-body">美容完成後會通知，請於兩小時內接回，超時需另收超時費用 $100/HR，未達一小時以一小時計算</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div><!-- end publicContent -->
+
+  <!-- ===== 模組內容區塊（登入後功能） ===== -->
+  <div id="appContent" class="hidden">
+    <main class="content-area">
+      <div id="moduleContainer"></div>
+    </main>
+  </div>
+
+  <!-- ===== Lightbox ===== -->
+  <div id="lightbox" class="lightbox" onclick="closeLightboxBackdrop(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <img id="lightboxImg" src="" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- ===== 頁尾 ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-paw">🐾</span>
+        <span class="footer-brand-name">Paw-fect 寵物空間</span>
+      </div>
+      <div class="footer-nav">
+        <a onclick="showPublicPage('home')">關於我們</a>
+        <a onclick="showPublicPage('hotel')">寵物住宿</a>
+        <a onclick="showPublicPage('grooming')">寵物美容</a>
+        <a onclick="goToBooking()">線上預約</a>
+      </div>
+      <p class="footer-copy">© 2026 Paw-fect 寵物空間. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="./common/common.js?v=20260517"></script>
+  <script src="./app.js?v=20260517"></script>
+</body>
+</html>

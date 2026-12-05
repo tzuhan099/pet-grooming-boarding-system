@@ -1,0 +1,634 @@
+/* ==================== 服務紀錄模組 ==================== */
+
+.hidden { display: none !important; }
+
+.svc-page {
+  min-height: 100vh;
+  background: #faf1ea;
+  padding: 32px 20px;
+}
+
+.svc-container {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  padding: 36px 32px;
+}
+
+.svc-container h1 {
+  color: #9d6d45;
+  font-size: 26px;
+  margin: 0 0 24px;
+}
+
+/* ===== 分頁 ===== */
+.svc-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 2px solid #e8d8c8;
+  margin-bottom: 24px;
+}
+
+.svc-tab-btn {
+  padding: 10px 22px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #999;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  bottom: -2px;
+  transition: color .2s;
+}
+
+.svc-tab-btn:hover { color: #9d6d45; }
+.svc-tab-btn.active { color: #9d6d45; border-bottom-color: #9d6d45; }
+
+.svc-tab-panel { animation: svcFadeIn .2s ease; }
+
+@keyframes svcFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ===== 工具列 ===== */
+.svc-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.svc-hint {
+  font-size: 13px;
+  color: #9d6d45;
+  background: #fdf0e6;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.svc-date-input {
+  padding: 6px 10px;
+  border: 1.5px solid #e0c8b0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  cursor: pointer;
+}
+.svc-date-input:focus { outline: none; border-color: #9d6d45; }
+
+.svc-btn-refresh {
+  padding: 7px 16px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;
+}
+.svc-btn-refresh:hover { background: #ede0d0; }
+
+/* ===== 清單 ===== */
+.svc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.svc-empty {
+  text-align: center;
+  color: #bbb;
+  padding: 40px 0;
+  font-size: 15px;
+}
+.svc-error { color: #c0392b; }
+
+/* ===== 訂單卡片 ===== */
+.svc-card {
+  border: 1px solid #e8d8c8;
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #fffaf6;
+}
+
+.svc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.svc-card-id { font-weight: 600; color: #7d5532; font-size: 13px; }
+.svc-owner { color: #666; font-size: 13px; margin-left: auto; }
+.svc-record-count { font-size: 12px; color: #aaa; }
+
+/* 狀態標籤 */
+.svc-status-tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.svc-st-approved  { background: #e8f5e9; color: #2e7d32; }
+.svc-st-inservice { background: #fff3e0; color: #e65100; }
+
+/* 寵物列 */
+.svc-pets { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+
+.svc-pet-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.svc-pet-name  { font-weight: 600; color: #444; }
+.svc-pet-breed { color: #888; }
+.svc-pet-weight { color: #aaa; font-size: 12px; }
+
+.svc-agg-tag {
+  background: #fff0f0;
+  color: #c0392b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid #f5c6cb;
+}
+
+/* 詳情 */
+.svc-detail { font-size: 13px; color: #888; margin-bottom: 10px; }
+.svc-detail-row { margin-bottom: 2px; }
+.svc-badge {
+  display: inline-block;
+  background: #f5ede6;
+  color: #9d6d45;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin: 2px 2px 0 0;
+}
+
+.svc-detail-date {
+  font-size: 12px;
+  color: #aaa;
+  margin-right: 6px;
+}
+
+.svc-detail-empty { font-size: 12px; color: #ccc; }
+
+/* 每隻寵物操作列 */
+.svc-pet-action-list { display: flex; flex-direction: column; gap: 6px; }
+
+.svc-pet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f9f4ef;
+  border-radius: 6px;
+  padding: 6px 10px;
+  flex-wrap: wrap;
+}
+.svc-pet-label { font-size: 13px; font-weight: 600; color: #555; margin-right: auto; }
+
+.svc-pending-hint {
+  font-size: 12px;
+  color: #bbb;
+  font-style: italic;
+}
+
+/* ===== 按鈕 ===== */
+.svc-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity .15s, transform .15s;
+}
+.svc-btn:hover { opacity: .88; transform: translateY(-1px); }
+
+.svc-btn-record     { background: #9d6d45; color: #fff; }
+.svc-btn-incident-sm { background: #fff0e8; color: #c0392b; border: 1px solid #f5c6cb; }
+
+/* ===== 紀錄卡片 (我的紀錄) ===== */
+.svc-section-title {
+  font-size: 15px;
+  color: #9d6d45;
+  margin: 18px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e8d8c8;
+}
+
+.svc-rec-card {
+  border: 1px solid #e8d8c8;
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fff;
+  margin-bottom: 8px;
+}
+
+.svc-inc-card { border-left: 3px solid #e74c3c; }
+
+.svc-rec-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.svc-rec-pet   { font-weight: 600; color: #444; }
+.svc-rec-owner { color: #888; font-size: 13px; }
+.svc-rec-time  { font-size: 12px; color: #bbb; margin-left: auto; }
+
+.svc-inc-badge {
+  background: #fdf0f0;
+  color: #c0392b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.svc-rec-field { font-size: 13px; color: #555; margin-bottom: 4px; line-height: 1.6; }
+.svc-rec-field b { color: #333; }
+
+.svc-rec-photo { margin-top: 8px; }
+.svc-rec-photo img {
+  max-width: 180px;
+  max-height: 140px;
+  border-radius: 6px;
+  cursor: pointer;
+  object-fit: cover;
+  border: 1px solid #e0d0c0;
+}
+
+/* ===== Modal ===== */
+.svc-modal-bd {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.svc-modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 28px 22px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+}
+
+.svc-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #9d6d45;
+  margin-bottom: 18px;
+}
+
+/* 表單 */
+.svc-form-group {
+  margin-bottom: 14px;
+}
+
+.svc-form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.svc-form-group input,
+.svc-form-group select,
+.svc-form-group textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid #e0d0c0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color .2s;
+}
+.svc-form-group input:focus,
+.svc-form-group select:focus,
+.svc-form-group textarea:focus {
+  outline: none;
+  border-color: #9d6d45;
+}
+.svc-form-group textarea { min-height: 80px; resize: vertical; }
+
+.svc-form-row {
+  display: flex;
+  gap: 12px;
+}
+.svc-form-row .svc-form-group { flex: 1; }
+
+.req { color: #e74c3c; }
+
+/* 照片預覽 */
+.svc-photo-preview {
+  margin-top: 8px;
+}
+.svc-photo-preview img {
+  max-width: 160px;
+  max-height: 120px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e0d0c0;
+}
+
+/* 訊息 */
+.svc-msg {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.svc-msg-error   { background: #fdf0f0; color: #c0392b; border: 1px solid #f5c6cb; }
+.svc-msg-success { background: #f0fdf4; color: #2e7d32; border: 1px solid #c8e6c9; }
+
+/* Modal 操作列 */
+.svc-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f0e8e0;
+}
+
+.svc-btn-save     { background: #9d6d45; color: #fff; padding: 9px 22px; }
+.svc-btn-cancel   { background: #f5ede6; color: #9d6d45; padding: 9px 18px; }
+.svc-btn-incident { background: #c0392b; color: #fff; padding: 9px 22px; }
+
+/* ===== 我的紀錄工具列 ===== */
+.svc-my-bar { flex-wrap: wrap; }
+
+.svc-search-input {
+  padding: 6px 10px;
+  border: 1.5px solid #e0c8b0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  background: #fff;
+  flex: 1;
+  min-width: 160px;
+}
+.svc-search-input:focus { outline: none; border-color: #9d6d45; }
+
+.svc-btn-clear-date {
+  padding: 6px 10px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.svc-btn-clear-date:hover { background: #ede0d0; }
+
+/* ===== 完成按鈕 ===== */
+.svc-card-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f0e8e0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.svc-btn-complete {
+  background: #2e7d32;
+  color: #fff;
+  padding: 7px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, transform .15s;
+}
+.svc-btn-complete:hover { opacity: .88; transform: translateY(-1px); }
+
+/* ===== 分頁 ===== */
+.svc-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 0 4px;
+}
+
+.svc-pager-btn {
+  padding: 7px 16px;
+  background: #f5ede6;
+  border: 1px solid #e0c8b0;
+  border-radius: 6px;
+  color: #9d6d45;
+  font-size: 13px;
+  cursor: pointer;
+}
+.svc-pager-btn:hover:not(:disabled) { background: #ede0d0; }
+.svc-pager-btn:disabled { opacity: .4; cursor: default; }
+
+.svc-pager-info { font-size: 13px; color: #888; }
+.svc-pager-info-only { text-align: center; font-size: 12px; color: #bbb; padding: 8px 0; }
+
+/* ===== 響應式 ===== */
+@media (max-width: 600px) {
+  .svc-container { padding: 20px 14px; }
+  .svc-modal { padding: 20px 16px; }
+  .svc-form-row { flex-direction: column; gap: 0; }
+  .svc-card-header { gap: 6px; }
+  .svc-pet-actions { flex-wrap: wrap; }
+}
+
+
+/* ==================== 萌寵日誌 ==================== */
+/* ==================== ?秘?亥?璅∠? ==================== */
+
+
+.jnl-page {
+  min-height: 100vh;
+  background: #faf1ea;
+  padding: 32px 20px;
+}
+
+.jnl-container {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  padding: 36px 32px;
+}
+
+.jnl-title {
+  color: #9d6d45;
+  font-size: 26px;
+  margin: 0 0 24px;
+}
+
+/* ===== 撖萇?豢???===== */
+.jnl-pet-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.jnl-label {
+  font-size: 14px;
+  color: #888;
+  white-space: nowrap;
+}
+
+.jnl-pet-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jnl-pet-tab {
+  padding: 7px 18px;
+  border: 1.5px solid #e0c8b0;
+  border-radius: 20px;
+  background: #fdf6ef;
+  color: #9d6d45;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.jnl-pet-tab:hover { background: #f5e9dc; }
+.jnl-pet-tab.active {
+  background: #9d6d45;
+  color: #fff;
+  border-color: #9d6d45;
+}
+
+.jnl-pet-empty {
+  font-size: 14px;
+  color: #bbb;
+}
+
+/* ===== ?亥??批捆 ===== */
+.jnl-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jnl-empty {
+  text-align: center;
+  color: #ccc;
+  padding: 40px 0;
+  font-size: 15px;
+}
+.jnl-error { color: #c0392b; }
+
+/* ===== ?亥?璇 ===== */
+.jnl-entry {
+  border: 1px solid #e8d8c8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.jnl-entry-record  { border-left: 4px solid #9d6d45; }
+.jnl-entry-incident { border-left: 4px solid #e74c3c; }
+
+.jnl-entry-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fffaf6;
+  border-bottom: 1px solid #f0e4d4;
+  flex-wrap: wrap;
+}
+
+.jnl-icon { font-size: 18px; }
+
+.jnl-entry-type {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9d6d45;
+}
+
+.jnl-inc-label { color: #c0392b; }
+
+.jnl-by {
+  font-size: 12px;
+  color: #aaa;
+  margin-left: auto;
+}
+
+.jnl-dt {
+  font-size: 12px;
+  color: #ccc;
+}
+
+.jnl-body {
+  padding: 14px 16px;
+}
+
+/* ===== 甈???===== */
+.jnl-field {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 6px;
+  line-height: 1.6;
+  align-items: flex-start;
+}
+
+.jnl-key {
+  font-weight: 600;
+  color: #888;
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.jnl-val {
+  color: #333;
+  white-space: pre-wrap;
+}
+
+/* ===== ?抒? ===== */
+.jnl-photo { margin-top: 10px; }
+
+.jnl-photo img {
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid #e0d0c0;
+  transition: opacity .15s;
+}
+.jnl-photo img:hover { opacity: .88; }
+
+/* ===== ?踵?撘?===== */
+@media (max-width: 600px) {
+  .jnl-container { padding: 20px 14px; }
+  .jnl-entry-header { gap: 6px; }
+  .jnl-field { flex-direction: column; gap: 2px; }
+  .jnl-key { min-width: unset; }
+}
+

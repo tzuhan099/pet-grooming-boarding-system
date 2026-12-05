@@ -1,0 +1,43 @@
+<div id="notificationPage" class="ntf-page">
+  <div class="ntf-container">
+    <h1 class="ntf-title">已發送郵件紀錄</h1>
+
+    <!-- 工具列 -->
+    <div class="ntf-bar">
+      <select id="ntf-type-filter" class="ntf-select" onchange="ntfApplyFilter()">
+        <option value="">全部類型</option>
+        <option value="service_complete">服務完成通知</option>
+        <option value="incident">異常狀況通知</option>
+      </select>
+      <input type="date" id="ntf-date-filter" class="ntf-date-input"
+             title="依發送日期篩選" onchange="ntfApplyFilter()">
+      <button class="ntf-btn-clear" onclick="ntfClearFilters()">✕ 清除篩選</button>
+      <button class="ntf-btn-refresh" onclick="ntfLoad()">重新整理</button>
+    </div>
+
+    <!-- 統計 -->
+    <div id="ntf-stats" class="ntf-stats hidden"></div>
+
+    <!-- 郵件清單 -->
+    <div id="ntf-list" class="ntf-list">
+      <p class="ntf-empty">載入中...</p>
+    </div>
+
+    <!-- 分頁 -->
+    <div id="ntf-pager" class="ntf-pager hidden"></div>
+  </div>
+</div>
+
+<!-- ===== 郵件內文 Modal ===== -->
+<div id="ntf-modal-bd" class="ntf-modal-bd hidden" onclick="ntfCloseModal(event)">
+  <div class="ntf-modal">
+    <div class="ntf-modal-header">
+      <div>
+        <div class="ntf-modal-subject" id="ntf-modal-subject"></div>
+        <div class="ntf-modal-meta" id="ntf-modal-meta"></div>
+      </div>
+      <button class="ntf-modal-close" onclick="ntfCloseModal()">✕</button>
+    </div>
+    <div id="ntf-modal-body" class="ntf-modal-body"></div>
+  </div>
+</div>

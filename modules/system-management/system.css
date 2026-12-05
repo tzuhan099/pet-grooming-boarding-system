@@ -1,0 +1,674 @@
+/* ================= 系統管理模組樣式 ================= */
+
+.system-page {
+  min-height: 100vh;
+  background: #faf1ea;
+  padding: 40px 20px;
+}
+
+.system-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+}
+
+.system-container h1 {
+  color: #9d6d45;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* ================= 標籤頁 ================= */
+.tab-navigation {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0d0c0;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #999;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  bottom: -2px;
+}
+.tab-btn:hover { color: #9d6d45; }
+.tab-btn.active { color: #9d6d45; border-bottom-color: #9d6d45; }
+
+.tab-content { display: none; animation: fadeIn 0.3s ease-in; }
+.tab-content.active { display: block; }
+.tab-content h2 { color: #9d6d45; margin-bottom: 20px; font-size: 22px; }
+
+/* ================= 權限管理：工具列 ================= */
+.um-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.um-search {
+  flex: 1;
+  padding: 10px 14px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+.um-search:focus { outline: none; border-color: #9d6d45; }
+
+.um-role-filter {
+  padding: 10px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  white-space: nowrap;
+}
+.um-role-filter:focus { outline: none; border-color: #9d6d45; }
+
+/* ================= 使用者表格 ================= */
+.um-table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0d0c0;
+}
+
+.um-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.um-table thead {
+  background: #f5ede4;
+}
+
+.um-table th {
+  padding: 12px 16px;
+  text-align: left;
+  color: #9d6d45;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid #e0d0c0;
+}
+
+.um-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0e8df;
+  color: #333;
+  vertical-align: middle;
+}
+
+.um-table tbody tr:last-child td { border-bottom: none; }
+.um-table tbody tr:hover { background: #fdf8f4; }
+
+.um-td-account {
+  font-weight: 500;
+  color: #7d5532;
+}
+
+.um-empty {
+  text-align: center;
+  color: #aaa;
+  padding: 40px !important;
+}
+
+/* ================= 角色 Badge ================= */
+.role-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.role-owner        { background: #e3f0ff; color: #2563eb; }
+.role-receptionist { background: #fef3c7; color: #d97706; }
+.role-groomer      { background: #d1fae5; color: #059669; }
+.role-staff        { background: #ede9fe; color: #7c3aed; }
+.role-admin        { background: #fee2e2; color: #dc2626; }
+
+/* ================= 操作按鈕（表格內）================= */
+.um-actions {
+  white-space: nowrap;
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row-edit,
+.btn-row-delete,
+.btn-row-save,
+.btn-row-cancel {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.btn-row-edit   { background: #9d6d45; color: #fff; }
+.btn-row-edit:hover { background: #7d5532; }
+.btn-row-delete { background: #e74c3c; color: #fff; }
+.btn-row-delete:hover { background: #c0392b; }
+.btn-row-save   { background: #27ae60; color: #fff; }
+.btn-row-save:hover { background: #1e8449; }
+.btn-row-cancel { background: #e0d0c0; color: #333; }
+.btn-row-cancel:hover { background: #d0c0b0; }
+
+/* ================= 行內編輯輸入框 ================= */
+.um-inline-input,
+.um-inline-select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 2px solid #e0d0c0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.um-inline-input:focus,
+.um-inline-select:focus { outline: none; border-color: #9d6d45; }
+
+/* ================= 分頁 ================= */
+.um-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.um-page-info {
+  font-size: 13px;
+  color: #888;
+  margin-right: 8px;
+}
+
+.um-page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e0d0c0;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.um-page-btn:hover:not(:disabled) { background: #f5ede4; border-color: #9d6d45; color: #9d6d45; }
+.um-page-btn.active { background: #9d6d45; color: white; border-color: #9d6d45; font-weight: 600; }
+.um-page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.um-page-ellipsis {
+  font-size: 14px;
+  color: #aaa;
+  padding: 0 4px;
+}
+
+/* ================= 新增使用者 Modal ================= */
+.um-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.um-modal {
+  background: white;
+  border-radius: 12px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.um-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f0e8df;
+}
+
+.um-modal-header h3 {
+  margin: 0;
+  color: #9d6d45;
+  font-size: 18px;
+}
+
+.um-modal-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s;
+}
+.um-modal-close:hover { color: #333; }
+
+.um-modal form {
+  padding: 20px 24px 24px;
+}
+
+/* ================= 表單共用（限定在 Modal 內，防止洩漏到其他模組）================= */
+.um-modal .form-group {
+  margin-bottom: 16px;
+}
+.um-modal .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+.um-modal .form-group input,
+.um-modal .form-group select,
+.um-modal .form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.um-modal .form-group textarea { resize: vertical; min-height: 80px; }
+
+.um-modal .form-group input:focus,
+.um-modal .form-group select:focus,
+.um-modal .form-group textarea:focus { outline: none; border-color: #9d6d45; }
+
+.um-modal .button-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ================= 通用按鈕 ================= */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: inline-block;
+  font-size: 14px;
+}
+.btn-primary { background: #9d6d45; color: white; }
+.btn-primary:hover { background: #7d5532; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(157,109,69,.25); }
+.btn-secondary { background: #e0d0c0; color: #333; }
+.btn-secondary:hover { background: #d0c0b0; }
+
+/* ================= 系統監控 ================= */
+
+/* 標題列 */
+.mon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.mon-header h2 { margin: 0; color: #9d6d45; font-size: 22px; }
+.mon-header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mon-last-update { font-size: 13px; color: #888; }
+.mon-countdown   { font-size: 13px; color: #aaa; }
+.mon-refresh-btn { font-size: 13px; padding: 7px 14px; }
+
+/* 區塊標題 */
+.mon-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9d6d45;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 24px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0d0c0;
+}
+
+/* 業務概覽卡片 */
+.mon-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 4px;
+}
+.mon-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f9f6f3;
+  border: 1px solid #e8ddd4;
+  border-radius: 10px;
+  padding: 16px;
+}
+.mon-stat-card.accent-blue   { background: #eff6ff; border-color: #bfdbfe; }
+.mon-stat-card.accent-green  { background: #f0fdf4; border-color: #bbf7d0; }
+.mon-stat-card.accent-orange { background: #fff7ed; border-color: #fed7aa; }
+.mon-stat-icon  { font-size: 26px; line-height: 1; flex-shrink: 0; }
+.mon-stat-value { font-size: 26px; font-weight: 700; color: #333; line-height: 1.1; }
+.mon-stat-label { font-size: 12px; color: #888; margin-top: 3px; }
+
+/* 資源卡片 */
+.mon-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.mon-card {
+  background: #f9f6f3;
+  border: 1px solid #e8ddd4;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.mon-card-title { font-size: 14px; font-weight: 600; color: #7d5532; margin-bottom: 14px; }
+
+/* 狀態列 */
+.mon-status-row  { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.mon-dot         { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.dot-online      { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+.dot-offline     { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.2); }
+.mon-status-text { font-size: 14px; font-weight: 500; color: #333; }
+
+/* 詳情列表 */
+.mon-info-list { display: flex; flex-direction: column; gap: 8px; }
+.mon-info-row  { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mon-info-label { font-size: 12px; color: #999; white-space: nowrap; }
+.mon-info-value { font-size: 13px; color: #444; font-weight: 500; text-align: right; }
+.mon-info-value--sm { font-size: 11px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 進度條（大）*/
+.mon-gauge-wrap  { margin-bottom: 14px; }
+.mon-gauge-value { font-size: 28px; font-weight: 700; color: #333; margin-bottom: 8px; line-height: 1; }
+.mon-bar-track   { height: 10px; background: #e8ddd4; border-radius: 5px; overflow: hidden; }
+.mon-bar-fill    { height: 100%; border-radius: 5px; transition: width 0.6s ease, background 0.4s; }
+.bar-normal  { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.bar-warning { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.bar-danger  { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+/* 近期活動 */
+.mon-activity-wrap { background: #f9f6f3; border: 1px solid #e8ddd4; border-radius: 10px; overflow: hidden; }
+.mon-activity-list { display: flex; flex-direction: column; }
+.mon-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #f0e8df;
+  font-size: 13px;
+}
+.mon-activity-item:last-child { border-bottom: none; }
+.mon-activity-icon { font-size: 16px; flex-shrink: 0; }
+.mon-activity-text { flex: 1; color: #444; line-height: 1.4; }
+.mon-activity-time { font-size: 11px; color: #aaa; white-space: nowrap; flex-shrink: 0; }
+.mon-activity-empty { padding: 32px; text-align: center; color: #bbb; font-size: 14px; }
+
+/* ================= 活動 / 維護日誌 ================= */
+.activity-log, .maintenance-log {
+  background: #f9f6f3;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+}
+.activity-log h3, .maintenance-log h3 { color: #9d6d45; margin-top: 0; }
+.activity-list, .log-list { max-height: 400px; overflow-y: auto; }
+.activity-item, .log-item { padding: 10px 0; border-bottom: 1px solid #e0d0c0; font-size: 13px; color: #666; }
+.activity-item:last-child, .log-item:last-child { border-bottom: none; }
+.activity-time, .log-time { font-size: 11px; color: #999; }
+
+/* ================= 錯誤處理 ================= */
+
+/* 標題列 */
+.err-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.err-header h2 { margin: 0; color: #9d6d45; font-size: 22px; }
+
+/* 統計摘要列 */
+.err-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.err-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f9f6f3;
+  border: 1px solid #e8ddd4;
+}
+.err-stat-num   { font-size: 22px; font-weight: 700; color: #333; line-height: 1.1; }
+.err-stat-label { font-size: 11px; color: #888; margin-top: 3px; white-space: nowrap; }
+.err-stat-error   { background: #fff1f2; border-color: #fecaca; }
+.err-stat-error   .err-stat-num { color: #dc2626; }
+.err-stat-warning { background: #fff7ed; border-color: #fed7aa; }
+.err-stat-warning .err-stat-num { color: #ea580c; }
+.err-stat-resolved { background: #f0fdf4; border-color: #bbf7d0; }
+.err-stat-resolved .err-stat-num { color: #16a34a; }
+
+/* 工具列 */
+.err-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.err-filter-select {
+  padding: 9px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.err-filter-select:focus { outline: none; border-color: #9d6d45; }
+
+.btn-outline-danger {
+  padding: 9px 16px;
+  border: 2px solid #e74c3c;
+  border-radius: 8px;
+  background: white;
+  color: #e74c3c;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline-danger:hover { background: #e74c3c; color: white; }
+
+/* 錯誤表格 */
+.err-table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0d0c0;
+}
+.err-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.err-table thead { background: #f5ede4; }
+.err-table th {
+  padding: 11px 14px;
+  text-align: left;
+  color: #9d6d45;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid #e0d0c0;
+}
+.err-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0e8df;
+  color: #333;
+  vertical-align: middle;
+}
+.err-table tbody tr:last-child td { border-bottom: none; }
+.err-table tbody tr:hover { background: #fdf8f4; }
+.err-row-resolved td { opacity: 0.55; }
+
+.err-td-logid   { font-family: monospace; font-size: 12px; color: #7d5532; white-space: nowrap; }
+.err-td-message { max-width: 280px; }
+.err-td-source  { font-size: 12px; color: #888; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.err-td-time    { white-space: nowrap; font-size: 12px; color: #888; }
+
+.err-code {
+  font-family: monospace;
+  font-size: 12px;
+  background: #f0e8df;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #7d5532;
+}
+
+/* 嚴重程度 Badge */
+.error-level { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.level-warning { background: #fff7ed; color: #c2410c; }
+.level-error   { background: #fee2e2; color: #dc2626; }
+
+/* 狀態 Badge */
+.err-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.err-resolved { background: #d1fae5; color: #065f46; }
+.err-pending  { background: #fee2e2; color: #991b1b; }
+
+/* ================= 維護管理 ================= */
+
+.mnt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.mnt-header h2 { margin: 0; color: #9d6d45; font-size: 22px; }
+
+/* 快速操作卡片 */
+.mnt-task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.mnt-task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f9f6f3;
+  border: 1px solid #e8ddd4;
+  border-radius: 10px;
+  padding: 16px;
+}
+.mnt-task-icon  { font-size: 28px; line-height: 1; flex-shrink: 0; }
+.mnt-task-body  { flex: 1; min-width: 0; }
+.mnt-task-title { font-size: 14px; font-weight: 600; color: #333; }
+.mnt-task-last  { font-size: 11px; color: #aaa; margin-top: 3px; }
+.mnt-run-btn    { flex-shrink: 0; white-space: nowrap; }
+
+/* 維護記錄表格 */
+.mnt-table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0d0c0;
+}
+.mnt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mnt-table thead { background: #f5ede4; }
+.mnt-table th {
+  padding: 11px 14px;
+  text-align: left;
+  color: #9d6d45;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 2px solid #e0d0c0;
+}
+.mnt-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0e8df;
+  color: #333;
+  vertical-align: middle;
+}
+.mnt-table tbody tr:last-child td { border-bottom: none; }
+.mnt-table tbody tr:hover { background: #fdf8f4; }
+
+.mnt-td-id   { font-family: monospace; font-size: 12px; color: #7d5532; white-space: nowrap; }
+.mnt-td-desc { max-width: 300px; }
+.mnt-td-time { white-space: nowrap; font-size: 12px; color: #888; }
+
+/* 狀態 Badge */
+.mnt-status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mnt-status-pending     { background: #fefce8; color: #a16207; }
+.mnt-status-in_progress { background: #eff6ff; color: #1d4ed8; }
+.mnt-status-completed   { background: #d1fae5; color: #065f46; }
+.mnt-status-failed      { background: #fee2e2; color: #991b1b; }
+
+/* ================= 動畫 ================= */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ================= 隱藏 ================= */
+.hidden { display: none !important; }
+
+/* ================= 響應式 ================= */
+@media (max-width: 768px) {
+  .system-container { padding: 20px; }
+  .system-container h1 { font-size: 22px; margin-bottom: 20px; }
+  .monitoring-dashboard { grid-template-columns: 1fr; }
+  .maintenance-tasks    { grid-template-columns: 1fr; }
+  .um-toolbar { flex-wrap: wrap; }
+  .um-search  { min-width: 0; }
+  .um-table th, .um-table td { padding: 10px 10px; }
+}

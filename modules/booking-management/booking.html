@@ -1,0 +1,279 @@
+<div id="bookingPage" class="booking-page">
+  <div class="booking-container">
+    <h1>線上預約 📅</h1>
+
+    <!-- 主要分頁 -->
+    <div class="booking-tabs">
+      <button class="tab-btn active owner-only" data-tab="new"     onclick="switchBkTab('new')">線上預約</button>
+      <button class="tab-btn        owner-only" data-tab="history" onclick="switchBkTab('history')">預約紀錄</button>
+      <button class="tab-btn hidden rec-only"   data-tab="review"  onclick="switchBkTab('review')">預約審核</button>
+      <button class="tab-btn hidden rec-only"   data-tab="list"    onclick="switchBkTab('list')">預約清單</button>
+    </div>
+
+    <!-- ===== 線上預約 ===== -->
+    <div id="tab-new" class="tab-panel">
+
+      <!-- 服務選擇卡片 -->
+      <div id="type-selector" class="type-selector">
+        <div class="type-card" onclick="startWizard('accommodation')">
+          <div class="type-icon">🏠</div>
+          <div class="type-title">預約住宿</div>
+          <div class="type-desc">讓您的愛寵在舒適環境中安心入住</div>
+        </div>
+        <div class="type-card" onclick="startWizard('grooming')">
+          <div class="type-icon">✂️</div>
+          <div class="type-title">預約美容</div>
+          <div class="type-desc">專業美容師為您的愛寵精心打扮</div>
+        </div>
+      </div>
+
+      <!-- ===== 住宿精靈 ===== -->
+      <div id="accom-wizard" class="wizard hidden">
+        <div class="wizard-header">
+          <button class="btn-back" onclick="resetWizard()">← 返回</button>
+          <h2>🏠 預約住宿</h2>
+          <div class="step-indicator">
+            <span class="step-dot active" id="accom-dot-1">1</span>
+            <span class="step-line"></span>
+            <span class="step-dot" id="accom-dot-2">2</span>
+            <span class="step-line"></span>
+            <span class="step-dot" id="accom-dot-3">3</span>
+          </div>
+        </div>
+
+        <!-- Step 1：填寫表單 -->
+        <div id="accom-s1" class="wizard-step">
+          <div id="accom-msg" class="bk-msg hidden"></div>
+          <div class="form-group">
+            <label>選擇寵物 <span class="req">*</span></label>
+            <div id="accom-pets" class="pet-checkboxes"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>入住日期 <span class="req">*</span></label>
+              <input type="date" id="accom-checkIn">
+            </div>
+            <div class="form-group">
+              <label>退房日期 <span class="req">*</span></label>
+              <input type="date" id="accom-checkOut">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>房型 <span class="req">*</span></label>
+            <div class="room-cards" id="accom-room-cards">
+              <label class="room-card">
+                <input type="radio" name="accom-room" value="小房間">
+                <div class="room-card-body">
+                  <div class="room-name">小房間</div>
+                  <div class="room-price">$600 / 天</div>
+                  <div class="room-size">100×100×100 cm</div>
+                </div>
+              </label>
+              <label class="room-card">
+                <input type="radio" name="accom-room" value="中房間">
+                <div class="room-card-body">
+                  <div class="room-name">中房間</div>
+                  <div class="room-price">$900 / 天</div>
+                  <div class="room-size">100×200×100 cm</div>
+                </div>
+              </label>
+              <label class="room-card">
+                <input type="radio" name="accom-room" value="大房間">
+                <div class="room-card-body">
+                  <div class="room-name">大房間</div>
+                  <div class="room-price">$1,200 / 天</div>
+                  <div class="room-size">200×200×120 cm</div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>備註</label>
+            <textarea id="accom-notes" rows="2" placeholder="例：飲食習慣、特殊照料需求等"></textarea>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn btn-primary" onclick="checkAccomAvailability()">查詢可用房型 →</button>
+          </div>
+        </div>
+
+        <!-- Step 2：查詢結果 + 數量 -->
+        <div id="accom-s2" class="wizard-step hidden">
+          <div id="accom-avail-result" class="avail-result"></div>
+          <div id="accom-qty-wrap" class="form-group hidden">
+            <label>預約數量 <span class="req">*</span></label>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span id="accom-qty">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn btn-outline" onclick="setAccomStep(1)">← 返回修改</button>
+            <button class="btn btn-primary" id="accom-next-btn" onclick="goAccomConfirm()">下一步確認 →</button>
+          </div>
+        </div>
+
+        <!-- Step 3：確認 -->
+        <div id="accom-s3" class="wizard-step hidden">
+          <div id="accom-confirm-card" class="confirm-card"></div>
+          <div class="wizard-actions">
+            <button class="btn btn-outline" onclick="setAccomStep(2)">← 修改</button>
+            <button class="btn btn-primary" onclick="submitAccommodation()">確認送出</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 美容精靈 ===== -->
+      <div id="groom-wizard" class="wizard hidden">
+        <div class="wizard-header">
+          <button class="btn-back" onclick="resetWizard()">← 返回</button>
+          <h2>✂️ 預約美容</h2>
+          <div class="step-indicator">
+            <span class="step-dot active" id="groom-dot-1">1</span>
+            <span class="step-line"></span>
+            <span class="step-dot" id="groom-dot-2">2</span>
+          </div>
+        </div>
+
+        <!-- Step 1：填寫表單 -->
+        <div id="groom-s1" class="wizard-step">
+          <div id="groom-msg" class="bk-msg hidden"></div>
+          <div class="form-group">
+            <label>選擇寵物 <span class="req">*</span></label>
+            <div id="groom-pets" class="pet-checkboxes"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>預約日期 <span class="req">*</span></label>
+              <input type="date" id="groom-date">
+            </div>
+            <div class="form-group">
+              <label>時段 <span class="req">*</span></label>
+              <select id="groom-slot">
+                <option value="">請選擇</option>
+                <option value="morning">上午（09:00–12:00）</option>
+                <option value="afternoon">下午（13:00–17:00）</option>
+                <option value="evening">晚間（18:00–21:00）</option>
+                <option value="daytime">日間（09:00–17:00）</option>
+                <option value="other">其他（13:00–21:00）</option>
+                <option value="allday">全天（09:00–21:00）</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>服務類型 <span class="req">*</span></label>
+            <div class="svc-type-btns">
+              <button type="button" class="svc-type-btn active" id="btn-pkg" onclick="selectSvcType('package')">套餐</button>
+              <button type="button" class="svc-type-btn" id="btn-single" onclick="selectSvcType('addon')">單點</button>
+            </div>
+          </div>
+
+          <!-- 套餐選項 -->
+          <div id="pkg-section">
+            <div class="form-group">
+              <label>套餐選擇 <span class="req">*</span></label>
+              <div id="pkg-list" class="service-list"></div>
+            </div>
+            <div class="form-group">
+              <label>加點項目（選填）</label>
+              <div id="addon-pkg-list" class="service-list"></div>
+            </div>
+          </div>
+
+          <!-- 單點選項 -->
+          <div id="single-section" class="hidden">
+            <div class="form-group">
+              <label>服務項目 <span class="req">*</span>（至少選一項）</label>
+              <div id="addon-single-list" class="service-list"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>備註</label>
+            <textarea id="groom-notes" rows="2" placeholder="例：怕吹風、皮膚敏感等"></textarea>
+          </div>
+          <div class="wizard-actions">
+            <button class="btn btn-primary" onclick="checkGroomSlot()">查詢可用時段 →</button>
+          </div>
+        </div>
+
+        <!-- Step 2：確認 -->
+        <div id="groom-s2" class="wizard-step hidden">
+          <div id="groom-confirm-card" class="confirm-card"></div>
+          <div class="wizard-actions">
+            <button class="btn btn-outline" onclick="setGroomStep(1)">← 修改</button>
+            <button class="btn btn-primary" onclick="submitGrooming()">確認送出</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tab-new -->
+
+    <!-- ===== 預約紀錄 ===== -->
+    <div id="tab-history" class="tab-panel hidden">
+      <div class="filter-bar">
+        <select id="filter-status" onchange="filterHistory()">
+          <option value="">全部狀態</option>
+          <option value="pending">待審核</option>
+          <option value="approved">已通過</option>
+          <option value="rejected">未通過</option>
+          <option value="completed">已完成</option>
+          <option value="cancelled">已取消</option>
+        </select>
+        <select id="filter-type" onchange="filterHistory()">
+          <option value="">全部類型</option>
+          <option value="accommodation">住宿</option>
+          <option value="grooming">美容</option>
+        </select>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+
+    <!-- ===== 預約審核（櫃台專用）===== -->
+    <div id="tab-review" class="tab-panel hidden">
+      <div class="rec-panel-bar">
+        <button class="btn-refresh" onclick="recLoadPending()">重新整理</button>
+        <span class="rec-badge-wrap">待審核：<span id="rec-pending-count">0</span> 筆</span>
+      </div>
+      <div id="rec-pending-list" class="rec-list">
+        <p class="empty-hint">載入中...</p>
+      </div>
+    </div>
+
+    <!-- ===== 預約清單（櫃台專用）===== -->
+    <div id="tab-list" class="tab-panel hidden">
+      <div class="rec-panel-bar">
+        <div class="rec-date-filter">
+          <label>選擇日期</label>
+          <input type="date" id="rec-date-pick" onchange="recLoadServiceList()">
+        </div>
+        <select id="rec-status-filter" class="rec-status-select" onchange="recLoadServiceList()">
+          <option value="active">服務中（通過＋進行中）</option>
+          <option value="approved">已通過（待報到）</option>
+          <option value="in_service">進行中</option>
+          <option value="completed">已完成</option>
+          <option value="all">全部狀態</option>
+        </select>
+        <button class="btn-refresh" onclick="recLoadServiceList()">查詢</button>
+      </div>
+      <div id="rec-service-list" class="rec-list">
+        <p class="empty-hint">請選擇日期查詢</p>
+      </div>
+    </div>
+
+  </div><!-- /booking-container -->
+</div>
+
+<!-- ===== 備註對話框（櫃台專用）===== -->
+<div id="rec-notes-modal" class="rec-modal-backdrop hidden" onclick="recCloseNotes(event)">
+  <div class="rec-modal">
+    <div class="rec-modal-title">備註留言</div>
+    <input type="hidden" id="rec-notes-res-id">
+    <div id="rec-notes-current" class="rec-notes-current"></div>
+    <textarea id="rec-notes-input" class="rec-notes-textarea" placeholder="輸入備註或留言給飼主..."></textarea>
+    <div class="rec-modal-actions">
+      <button class="btn btn-save" onclick="recSaveNotes()">儲存</button>
+      <button class="btn btn-cancel" onclick="recCloseNotes()">關閉</button>
+    </div>
+  </div>
+</div>

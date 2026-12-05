@@ -1,0 +1,655 @@
+/* ================= 預約模組樣式 ================= */
+
+.booking-page {
+  padding: 36px 20px;
+  min-height: 60vh;
+}
+
+.booking-container {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-container h1 {
+  color: #9d6d45;
+  font-size: 26px;
+  margin: 0;
+}
+
+/* ================= 分頁標籤 ================= */
+.booking-tabs {
+  display: flex;
+  border-bottom: 2px solid #f0e8e0;
+  gap: 4px;
+}
+
+.tab-btn {
+  padding: 10px 28px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #999;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+
+.tab-btn.active { color: #9d6d45; border-bottom-color: #9d6d45; }
+.tab-btn:hover:not(.active) { color: #7a4f2e; }
+
+/* ================= 服務選擇卡片 ================= */
+.type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.type-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(157,109,69,0.12);
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(157,109,69,0.22);
+  border-color: #9d6d45;
+}
+
+.type-icon  { font-size: 48px; margin-bottom: 12px; }
+.type-title { font-size: 20px; font-weight: 700; color: #7a4f2e; margin-bottom: 8px; }
+.type-desc  { font-size: 13px; color: #aaa; line-height: 1.5; }
+
+/* ================= 精靈容器 ================= */
+.wizard {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(157,109,69,0.10);
+  padding: 28px;
+}
+
+.wizard-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.wizard-header h2 { font-size: 20px; color: #7a4f2e; margin: 0; flex: 1; }
+
+.btn-back {
+  background: none;
+  border: none;
+  color: #9d6d45;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.btn-back:hover { text-decoration: underline; }
+
+/* ================= 步驟指示器 ================= */
+.step-indicator { display: flex; align-items: center; gap: 4px; }
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e8ddd5;
+  color: #bbb;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+
+.step-dot.active { background: #9d6d45; color: #fff; }
+.step-dot.done   { background: #c8a882; color: #fff; }
+.step-line { width: 28px; height: 2px; background: #e8ddd5; }
+
+/* ================= 訊息提示 ================= */
+.bk-msg {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.bk-msg.error   { background: #fdecea; color: #c62828; border-left: 4px solid #e53935; }
+.bk-msg.warn    { background: #fff8e1; color: #f57f17; border-left: 4px solid #ffca28; }
+.bk-msg.success { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #4caf50; }
+
+/* ================= 表單 ================= */
+.booking-page .form-group { margin-bottom: 16px; }
+
+.booking-page .form-group label:not(.svc-option):not(.pet-cb-item):not(.room-card) {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.booking-page .form-group .req { color: #e53935; }
+
+.booking-page .form-group input[type="date"],
+.booking-page .form-group select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.booking-page .form-group textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.booking-page .form-group input:focus,
+.booking-page .form-group select:focus,
+.booking-page .form-group textarea:focus {
+  outline: none;
+  border-color: #9d6d45;
+}
+
+.booking-page .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ================= 寵物勾選 ================= */
+.pet-checkboxes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pet-cb-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fffaf6;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.pet-cb-item.selected { border-color: #9d6d45; background: #faf0e8; }
+.pet-cb-item:has(input:checked) { border-color: #9d6d45; background: #faf0e8; }
+
+.pet-cb-item input { cursor: pointer; accent-color: #9d6d45; }
+.pcb-name  { font-weight: 600; color: #7a4f2e; font-size: 14px; }
+.pcb-breed { color: #bbb; font-size: 12px; margin-left: 2px; }
+
+/* ================= 房型卡片 ================= */
+.room-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.room-card { cursor: pointer; display: block; }
+.room-card input[type="radio"] { display: none; }
+
+.room-card-body {
+  border: 2px solid #e0d0c0;
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  background: #fffaf6;
+  transition: all 0.2s;
+}
+
+.room-card.selected .room-card-body      { border-color: #9d6d45; background: #faf0e8; box-shadow: 0 0 0 1px #9d6d45; }
+.room-card:has(input:checked) .room-card-body { border-color: #9d6d45; background: #faf0e8; box-shadow: 0 0 0 1px #9d6d45; }
+
+.room-name  { font-size: 15px; font-weight: 700; color: #7a4f2e; margin-bottom: 4px; }
+.room-price { font-size: 17px; font-weight: 700; color: #9d6d45; margin-bottom: 4px; }
+.room-size  { font-size: 11px; color: #bbb; }
+
+/* ================= 服務類型切換 ================= */
+.svc-type-btns {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.svc-type-btn {
+  padding: 8px 22px;
+  border: 2px solid #e0d0c0;
+  border-radius: 7px;
+  background: #fff;
+  color: #999;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.svc-type-btn.active { border-color: #9d6d45; background: #faf0e8; color: #7a4f2e; }
+
+/* ================= 服務項目清單 ================= */
+.service-list { display: flex; flex-direction: column; gap: 8px; }
+
+.svc-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #fffaf6;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+/* 強制確保 booking 頁內 svc-option 水平排列，防止與其他模組 CSS 衝突 */
+.booking-page .svc-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.svc-option.selected      { border-color: #9d6d45; background: #faf0e8; }
+.svc-option:has(input:checked) { border-color: #9d6d45; background: #faf0e8; }
+
+/* 強制 reset：防止其他模組的 .form-group input { width:100%; padding } 污染 */
+.booking-page .svc-option input,
+.booking-page .pet-cb-item input {
+  width: auto;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+  accent-color: #9d6d45;
+}
+.svc-n { flex: 1; font-size: 14px; color: #444; }
+
+/* ================= 可用性結果 ================= */
+.avail-result { margin-bottom: 16px; }
+
+.avail-ok, .avail-none {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.avail-ok   { background: #e8f5e9; border-left: 4px solid #4caf50; }
+.avail-none { background: #fdecea; border-left: 4px solid #e53935; }
+.avail-ok span, .avail-none span { font-size: 24px; flex-shrink: 0; }
+
+/* ================= 數量控制 ================= */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  border: 2px solid #e0d0c0;
+  border-radius: 8px;
+  padding: 7px 16px;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  color: #9d6d45;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 26px;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.qty-btn:hover { color: #7d5532; }
+
+#accom-qty { font-size: 20px; font-weight: 700; color: #7a4f2e; min-width: 28px; text-align: center; }
+
+/* ================= 確認卡片 ================= */
+.confirm-card { background: #faf6f2; border-radius: 10px; padding: 22px; margin-bottom: 16px; }
+
+.conf-title { font-size: 16px; font-weight: 700; color: #7a4f2e; margin: 0 0 16px; }
+
+.conf-grid { display: flex; flex-direction: column; }
+
+.conf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0e8e0;
+  font-size: 14px;
+  gap: 12px;
+}
+
+.conf-row:last-child { border-bottom: none; }
+.conf-row > span:first-child { color: #999; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+.conf-row > span:last-child  { color: #333; font-weight: 600; text-align: right; }
+.conf-row.price-row > span:last-child { color: #9d6d45; font-size: 17px; }
+
+.conf-note { margin: 14px 0 0; font-size: 12px; color: #bbb; text-align: center; }
+
+/* ================= 精靈按鈕列 ================= */
+.wizard-actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #f0e8e0;
+  margin-top: 8px;
+}
+
+.wizard-actions .btn {
+  flex: 1;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ================= 按鈕 ================= */
+.booking-page .btn-primary          { background: #9d6d45; color: #fff; }
+.booking-page .btn-primary:hover    { background: #7d5532; }
+.booking-page .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.booking-page .btn-outline {
+  background: transparent;
+  border: 2px solid #9d6d45 !important;
+  color: #9d6d45;
+}
+
+.booking-page .btn-outline:hover { background: #9d6d45; color: #fff; }
+
+/* ================= 成功畫面 ================= */
+.success-card { text-align: center; padding: 48px 24px; }
+.success-icon    { font-size: 56px; margin-bottom: 16px; }
+.success-card h3 { color: #7a4f2e; font-size: 22px; margin: 0 0 10px; }
+.success-card p  { color: #666; font-size: 15px; line-height: 1.7; margin: 0 0 8px; }
+.success-price   { color: #9d6d45 !important; font-size: 18px !important; }
+
+.success-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.success-btns .btn {
+  flex: 1;
+  max-width: 200px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* ================= 預約紀錄 ================= */
+.filter-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+
+.filter-bar select {
+  padding: 8px 12px;
+  border: 2px solid #e0d0c0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-bar select:focus { outline: none; border-color: #9d6d45; }
+
+.history-list { display: flex; flex-direction: column; gap: 14px; }
+
+.hist-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(157,109,69,0.10);
+  padding: 18px 20px;
+  border-left: 4px solid #c8a882;
+}
+
+.hist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.hist-type   { font-size: 15px; font-weight: 700; color: #7a4f2e; }
+
+.hist-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.st-pending   { background: #fff8e1; color: #f57f17; }
+.st-approved  { background: #e8f5e9; color: #2e7d32; }
+.st-rejected  { background: #fdecea; color: #c62828; }
+.st-inservice { background: #fff3e0; color: #e65100; }
+.st-completed { background: #e3f2fd; color: #1565c0; }
+.st-cancelled { background: #f5f5f5; color: #757575; }
+
+.hist-pets { font-size: 14px; color: #555; margin-bottom: 10px; font-weight: 500; }
+
+.hist-detail { display: flex; flex-direction: column; margin-bottom: 8px; }
+
+.hd-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #666;
+  padding: 4px 0;
+  border-bottom: 1px solid #f5ede5;
+}
+
+.hd-row:last-child { border-bottom: none; }
+.hd-row.price-row span:last-child { color: #9d6d45; font-weight: 700; }
+
+.hist-notes { font-size: 13px; color: #999; font-style: italic; margin-bottom: 8px; }
+.hist-notes-rec { color: #7a4f2e; background: #fdf6f0; border-left: 3px solid #9d6d45; padding: 5px 8px; border-radius: 4px; font-style: normal; }
+
+.hist-meta { display: flex; justify-content: space-between; font-size: 11px; color: #ccc; margin-top: 10px; }
+
+/* ==================== 櫃台專用樣式 ==================== */
+.rec-panel-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+}
+.rec-badge-wrap { font-size: 14px; color: #7a4f2e; font-weight: 600; }
+.btn-refresh {
+  padding: 7px 16px; background: transparent; border: 2px solid #9d6d45;
+  color: #9d6d45; border-radius: 7px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-refresh:hover { background: #9d6d45; color: #fff; }
+.rec-date-filter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rec-date-filter label { font-size: 14px; font-weight: 600; color: #555; }
+.rec-date-filter input[type="date"] {
+  padding: 7px 10px; border: 2px solid #e0d0c0; border-radius: 6px;
+  font-size: 14px; font-family: inherit; transition: border-color 0.2s;
+}
+.rec-date-filter input[type="date"]:focus { outline: none; border-color: #9d6d45; }
+
+.rec-status-select {
+  padding: 7px 10px; border: 2px solid #e0d0c0; border-radius: 6px;
+  font-size: 13px; color: #555; background: #fff; cursor: pointer;
+  font-family: inherit;
+}
+.rec-status-select:focus { outline: none; border-color: #9d6d45; }
+
+.rec-badge-ready {
+  display: inline-block; padding: 2px 8px; border-radius: 12px;
+  background: #fff3cd; color: #856404; font-size: 11px; font-weight: 700;
+  margin-left: 6px; vertical-align: middle;
+}
+
+.rec-card-ready { border-left: 4px solid #f0ad4e; background: #fffdf5; }
+
+.rec-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* 卡片 */
+.rec-card {
+  background: #fff; border: 1px solid #ede4da; border-radius: 12px;
+  padding: 18px 20px; box-shadow: 0 2px 8px rgba(157,109,69,0.08);
+}
+.rec-card-hd {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+}
+.rec-card-hd > div { display: flex; align-items: center; gap: 10px; }
+.rec-type { font-size: 15px; font-weight: 700; color: #7a4f2e; }
+.rec-cid  { font-size: 13px; color: #aaa; }
+.rec-st   { padding: 4px 11px; border-radius: 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.rst-pending   { background: #fff8e1; color: #f57f17; }
+.rst-approved  { background: #e8f5e9; color: #2e7d32; }
+.rst-rejected  { background: #fdecea; color: #c62828; }
+.rst-inservice { background: #fff3e0; color: #e65100; border: 1px solid #ffb74d; }
+.rst-completed { background: #e3f2fd; color: #1565c0; }
+.rst-cancelled { background: #f5f5f5; color: #757575; }
+
+.rec-owner-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 14px; color: #555; margin-bottom: 12px;
+}
+.rec-lbl   { font-size: 12px; background: #f0e8e0; color: #9d6d45; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+.rec-phone { color: #999; font-size: 13px; }
+.rec-sec-title { font-size: 11px; font-weight: 700; color: #bbb; text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 6px; }
+
+/* 寵物列 */
+.rec-pet-row { border: 1px solid #ede4da; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+.rec-pet-agg { border-color: #f1948a; }
+.rec-agg-warn {
+  background: #c0392b; color: #fff; font-size: 13px; font-weight: 700;
+  padding: 7px 14px; animation: bk-pulse 1.4s ease-in-out infinite;
+}
+@keyframes bk-pulse { 0%,100% { opacity:1; } 50% { opacity:.75; } }
+.rec-pet-info { display: flex; align-items: center; gap: 10px; padding: 9px 14px; flex-wrap: wrap; }
+.rec-pet-name  { font-weight: 700; color: #333; font-size: 14px; }
+.rec-pet-breed { color: #888; font-size: 13px; }
+.rec-tag-agg  { padding: 2px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #fdecea; color: #c0392b; border: 1px solid #f1948a; }
+.rec-tag-safe { padding: 2px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #eafaf1; color: #1e8449; border: 1px solid #82e0aa; }
+.btn-rec-agg  { margin-left: auto; padding: 5px 11px; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.btn-agg-on   { background: #fdecea; color: #c62828; border: 1px solid #f1948a; }
+.btn-agg-on:hover  { background: #e74c3c; color: #fff; }
+.btn-agg-off  { background: #e8f5e9; color: #2e7d32; border: 1px solid #82e0aa; }
+.btn-agg-off:hover { background: #27ae60; color: #fff; }
+
+/* 明細 */
+.rec-detail { background: #faf6f2; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.rec-drow   { display: flex; justify-content: space-between; font-size: 13px; color: #555; padding: 3px 0; border-bottom: 1px solid #f0e8e0; }
+.rec-drow:last-child { border-bottom: none; }
+.rec-drow span:first-child { color: #aaa; }
+.rec-drow-sep { height: 1px; background: #e0d0c0; margin: 6px 0; }
+
+/* 備註 */
+.rec-owner-note { font-size: 13px; color: #888; font-style: italic; margin: 6px 0; padding: 5px 10px; background: #f9f9f9; border-radius: 6px; }
+.rec-rec-note   { font-size: 13px; color: #7a4f2e; margin: 6px 0; padding: 5px 10px; background: #fdf6f0; border-left: 3px solid #9d6d45; border-radius: 0 6px 6px 0; }
+.rec-meta       { font-size: 12px; color: #ccc; margin: 8px 0 12px; }
+
+/* 操作按鈕 */
+.rec-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-rec { padding: 7px 14px; border: none; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s; }
+.btn-approve    { background: #27ae60; color: #fff; }
+.btn-approve:hover { background: #1e8449; }
+.btn-reject     { background: #e74c3c; color: #fff; }
+.btn-reject:hover  { background: #c0392b; }
+.btn-note       { background: #f0e8e0; color: #7a4f2e; border: 1px solid #c8a882; }
+.btn-note:hover { background: #e0d0c0; }
+.btn-checkin    { background: #2980b9; color: #fff; }
+.btn-checkin:hover { background: #1a6fa0; }
+.btn-complete   { background: #9d6d45; color: #fff; }
+.btn-complete:hover { background: #7d5532; }
+.btn-cancel-rec { background: #fdecea; color: #c62828; border: 1px solid #f1948a; }
+.btn-cancel-rec:hover { background: #e74c3c; color: #fff; }
+
+/* 備註對話框 */
+.rec-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9000; padding: 20px;
+}
+.rec-modal {
+  background: #fff; border-radius: 14px; padding: 24px;
+  width: 100%; max-width: 460px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.18);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.rec-modal-title { font-size: 17px; font-weight: 700; color: #7a4f2e; border-bottom: 2px solid #f0e8e0; padding-bottom: 12px; }
+.rec-notes-current { min-height: 50px; max-height: 140px; overflow-y: auto; }
+.rec-note-bubble { background: #fdf6f0; border-left: 3px solid #9d6d45; border-radius: 0 8px 8px 0; padding: 9px 13px; font-size: 14px; color: #555; white-space: pre-wrap; }
+.rec-notes-textarea {
+  width: 100%; min-height: 90px; padding: 10px 12px; border: 2px solid #e0d0c0;
+  border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;
+  box-sizing: border-box; transition: border-color .2s;
+}
+.rec-notes-textarea:focus { outline: none; border-color: #9d6d45; }
+.rec-modal-actions { display: flex; gap: 10px; }
+.rec-modal-actions .btn { flex: 1; padding: 10px 0; font-size: 14px; font-weight: 600; border: none; border-radius: 7px; cursor: pointer; transition: all .2s; }
+
+@media (max-width: 480px) {
+  .rec-actions { flex-direction: column; }
+  .rec-pet-info { flex-direction: column; align-items: flex-start; }
+  .btn-rec-agg  { margin-left: 0; }
+}
+
+.btn-cancel-res {
+  margin-top: 12px;
+  padding: 6px 16px;
+  background: #fdecea;
+  color: #c62828;
+  border: 1px solid #f1948a;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel-res:hover { background: #fadadd; }
+
+/* ================= 共用 ================= */
+.booking-page .empty-hint { text-align: center; color: #bbb; padding: 32px 0; font-size: 14px; }
+
+/* ================= 響應式 ================= */
+@media (max-width: 600px) {
+  .type-selector  { grid-template-columns: 1fr; }
+  .room-cards     { grid-template-columns: 1fr; }
+  .booking-page .form-row { grid-template-columns: 1fr; }
+  .wizard-actions { flex-direction: column-reverse; }
+  .success-btns   { flex-direction: column; }
+  .wizard         { padding: 20px 16px; }
+}
